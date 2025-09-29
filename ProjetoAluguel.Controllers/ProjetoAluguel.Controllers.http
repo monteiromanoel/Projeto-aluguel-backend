@@ -1,0 +1,6 @@
+@ProjetoAluguel.Controllers_HostAddress = http://localhost:5139
+
+GET {{ProjetoAluguel.Controllers_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
