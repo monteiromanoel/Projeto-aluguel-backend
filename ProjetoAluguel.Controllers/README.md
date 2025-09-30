@@ -44,14 +44,13 @@ ProjetoAluguel.Controllers/
 │   ├── ProprietyController.cs      # Endpoints de imóveis
 │   └── ContractController.cs       # Endpoints de contratos
 │
-├── DTOs/                           # Data Transfer Objects (Futuro)
-│   ├── Requests/
-│   └── Responses/
-│
 ├── Program.cs                       # Configuração da aplicação
 ├── appsettings.json                # Configurações gerais
 ├── appsettings.Development.json    # Configurações de desenvolvimento
 └── README.md                       # Este arquivo
+
+Nota: DTOs estão na camada Application (Commands/Queries)
+Nota: Middleware está na camada Infrastructure
 ```
 
 ## 🎮 Controllers

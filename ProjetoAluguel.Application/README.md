@@ -89,6 +89,9 @@ ProjetoAluguel.Application/
 │
 └── Extensions/
     └── ApplicationServiceRegistration.cs
+
+Nota: Commands e Queries já atuam como DTOs de Request
+Nota: Para Response DTOs, considerar criar pasta DTOs/Responses (futuro)
 ```
 
 ## 🔄 CQRS
@@ -625,13 +628,72 @@ public class CreateContractCommandHandler : ICommandHandler<CreateContractComman
 }
 ```
 
+## 📦 DTOs vs Commands/Queries
+
+### Atualmente no Projeto
+
+**Commands e Queries JÁ são DTOs!**
+
+```csharp
+// Command é um DTO de REQUEST
+public class CreateUserCommand : ICommand<Guid>
+{
+    public string Name { get; set; }
+    public string Document { get; set; }
+    public UserTypeEnum UserType { get; set; }
+}
+
+// Controller usa o Command diretamente
+[HttpPost]
+public async Task<IActionResult> CreateUser([FromBody] CreateUserCommand command)
+{
+    var userId = await _mediator.Send(command);
+    return Ok(userId);
+}
+```
+
+### Quando Adicionar DTOs de Response?
+
+Se você NÃO quiser expor as entidades de domínio diretamente:
+
+```csharp
+// ProjetoAluguel.Application/DTOs/Responses/UserResponse.cs
+public class UserResponse
+{
+    public Guid Id { get; set; }
+    public string Name { get; set; }
+    public string Document { get; set; }
+    public string UserType { get; set; } // String ao invés de Enum
+    public List<ContactResponse> Contacts { get; set; }
+}
+
+// Usar AutoMapper para converter
+var user = await _mediator.Send(query);
+var response = _mapper.Map<UserResponse>(user);
+return Ok(response);
+```
+
+### Decisão de Arquitetura
+
+**Opção 1: Retornar Entidades Diretamente** (Atual)
+- ✅ Mais simples e direto
+- ✅ Menos código para manter
+- ⚠️ Acopla API ao modelo de domínio
+
+**Opção 2: Usar Response DTOs** (Recomendado para produção)
+- ✅ Desacoplamento total
+- ✅ Controle fino sobre o que expor
+- ✅ Versionamento mais fácil
+- ⚠️ Mais código (DTOs + Mapping)
+
 ## 🎯 Boas Práticas
 
 1. **Um Handler por Command/Query** - Responsabilidade única
 2. **Handlers leves** - Delegam lógica complexa ao domínio
 3. **Validação antecipada** - Usar FluentValidation
-4. **Retornos específicos** - Não retornar entidades de domínio diretamente na API
+4. **Retornos específicos** - Considerar DTOs para desacoplar API do domínio
 5. **Async/Await** - Sempre operações assíncronas
+6. **Commands/Queries são DTOs** - Não duplicar com DTOs de Request
 
 ---
 
