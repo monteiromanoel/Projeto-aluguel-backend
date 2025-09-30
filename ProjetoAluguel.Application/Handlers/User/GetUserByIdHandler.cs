@@ -1,14 +1,14 @@
 using ProjetoAluguel.Application.Common;
 using ProjetoAluguel.Application.Interfaces;
-using ProjetoAluguel.Domain.Entities;
+using ProjetoAluguel.Application.Queries.User;
 
-namespace ProjetoAluguel.Application.Queries.User
+namespace ProjetoAluguel.Application.Handlers.User
 {
-    public class GetUserByIdQueryHandler : IQueryHandler<GetUserByIdQuery, Domain.Entities.User>
+    public class GetUserByIdHandler : IQueryHandler<GetUserByIdQuery, Domain.Entities.User>
     {
         private readonly IUserRepository _userRepository;
 
-        public GetUserByIdQueryHandler(IUserRepository userRepository)
+        public GetUserByIdHandler(IUserRepository userRepository)
         {
             _userRepository = userRepository;
         }

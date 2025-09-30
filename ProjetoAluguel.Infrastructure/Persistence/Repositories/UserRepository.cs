@@ -55,5 +55,12 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
             await _context.SaveChangesAsync();
             return true;
         }
+
+        public async Task<User> GetUserByDocumentAsync(string document)
+        {
+            return await _context.Users
+                .Include(u => u.Contacts)
+                .FirstOrDefaultAsync(u => u.Document == document);
+        }
     }
 }
