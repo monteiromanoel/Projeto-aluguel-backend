@@ -81,7 +81,7 @@ namespace ProjetoAluguel.Infrastructure.Extensions
         IPropertyRepository Properties { get; }
         IContractRepository Contracts { get; }
         IPaymentRepository Payments { get; }
-        IAddressRepository Addresses { get; }
+        IAddressRepository Address { get; }
         Task<int> SaveChangesAsync();
         Task BeginTransactionAsync();
         Task CommitTransactionAsync();

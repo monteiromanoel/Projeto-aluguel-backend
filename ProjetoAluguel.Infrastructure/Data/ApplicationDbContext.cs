@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using ProjetoAluguel.Domain.Entities;
 using ProjetoAluguel.Domain.ValueObjects;
+using System.Linq;
 
 namespace ProjetoAluguel.Infrastructure.Data
 {
@@ -64,7 +66,12 @@ namespace ProjetoAluguel.Infrastructure.Data
                     .HasConversion(
                         v => string.Join(',', v),
                         v => v.Split(',', StringSplitOptions.RemoveEmptyEntries).ToList()
-                    );
+                    )
+                    .Metadata.SetValueComparer(new ValueComparer<List<string>>(
+                        (c1, c2) => c1 != null && c2 != null && c1.SequenceEqual(c2),
+                        c => c.Aggregate(0, (a, v) => HashCode.Combine(a, v != null ? v.GetHashCode() : 0)),
+                        c => c.ToList()
+                    ));
             });
 
             // Configuração da entidade Contract
@@ -144,12 +151,13 @@ namespace ProjetoAluguel.Infrastructure.Data
                 entity.Property(e => e.ContactType).IsRequired();
                 entity.Property(e => e.ContactValue).IsRequired().HasMaxLength(100);
                 entity.Property(e => e.UserId).IsRequired();
+                entity.Property(e => e.IsPrimary).IsRequired();
                 entity.Property(e => e.CreatedAt).IsRequired();
                 entity.Property(e => e.UpdatedAt).IsRequired();
 
                 // Relacionamento com User
                 entity.HasOne<User>()
-                    .WithMany()
+                    .WithMany(u => u.Contacts)
                     .HasForeignKey(e => e.UserId)
                     .OnDelete(DeleteBehavior.Cascade);
             });

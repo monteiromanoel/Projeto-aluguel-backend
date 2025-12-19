@@ -11,11 +11,6 @@ namespace ProjetoAluguel.Controllers.Controllers
     {
         public UserController(IMediator mediator) : base(mediator) { }
 
-        [HttpGet("getAll")]
-        public async Task<IActionResult> GetAllUsers()
-        { 
-            return Ok("GetAllUsers not implemented yet");
-        }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetUserById(Guid id)
