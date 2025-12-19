@@ -29,6 +29,11 @@ namespace ProjetoAluguel.Infrastructure.Data
                 entity.Property(e => e.Name).IsRequired().HasMaxLength(200);
                 entity.Property(e => e.Document).IsRequired().HasMaxLength(20);
                 entity.Property(e => e.UserType).IsRequired();
+                entity.HasOne(e => e.Address)
+                    .WithOne()
+                    .HasForeignKey<User>(e => e.AddressId)
+                    .IsRequired(false)
+                    .OnDelete(DeleteBehavior.SetNull);
                 entity.Property(e => e.CreatedAt).IsRequired();
                 entity.Property(e => e.UpdatedAt).IsRequired();
 
@@ -50,17 +55,9 @@ namespace ProjetoAluguel.Infrastructure.Data
                     .HasForeignKey(e => e.LandlordId)
                     .OnDelete(DeleteBehavior.Restrict);
 
-                // Relacionamento com Address (Value Object)
-                entity.OwnsOne(e => e.Address, address =>
-                {
-                    address.Property(a => a.Street).IsRequired().HasMaxLength(200);
-                    address.Property(a => a.Number).IsRequired();
-                    address.Property(a => a.District).IsRequired().HasMaxLength(100);
-                    address.Property(a => a.City).IsRequired().HasMaxLength(100);
-                    address.Property(a => a.State).IsRequired().HasMaxLength(2);
-                    address.Property(a => a.ZipCode).IsRequired().HasMaxLength(10);
-                    address.Property(a => a.Complement).HasMaxLength(200);
-                });
+                // Relacionamento com Address (Address)
+                entity.Property(e => e.AddressId)
+                    .IsRequired();
 
                 // Configuração para ImagesUrl (List<string>)
                 entity.Property(e => e.ImagesUrl)

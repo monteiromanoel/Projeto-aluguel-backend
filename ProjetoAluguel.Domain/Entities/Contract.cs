@@ -15,8 +15,7 @@ public class Contract
 
     public Contract()
     {
-        CreatedAt = DateTime.Now;
-        UpdatedAt = DateTime.Now;
+
     }
 }
 

@@ -15,10 +15,11 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
             _context = context;
         }
 
-        public async Task<User> GetByIdAsync(Guid id)
+        public async Task<User?> GetByIdAsync(Guid id)
         {
             return await _context.Users
                 .Include(u => u.Contacts)
+                .Include(u => u.Address)
                 .FirstOrDefaultAsync(u => u.Id == id);
         }
 
@@ -26,8 +27,17 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
         {
             return await _context.Users
                 .Include(u => u.Contacts)
+                .Include(u => u.Address)
                 .Where(u => u.UserType == userType)
                 .ToListAsync();
+        }
+
+        public async Task<User> GetUserByDocumentAsync(string document)
+        {
+            return await _context.Users
+                .Include(u => u.Contacts)
+                .Include(u => u.Address)
+                .FirstOrDefaultAsync(u => u.Document == document);
         }
 
         public async Task<User> CreateAsync(User user)
@@ -56,11 +66,5 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
             return true;
         }
 
-        public async Task<User> GetUserByDocumentAsync(string document)
-        {
-            return await _context.Users
-                .Include(u => u.Contacts)
-                .FirstOrDefaultAsync(u => u.Document == document);
-        }
     }
 }

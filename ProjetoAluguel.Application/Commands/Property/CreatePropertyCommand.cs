@@ -1,5 +1,5 @@
 using ProjetoAluguel.Application.Common;
-using ProjetoAluguel.Domain.ValueObjects;
+using ProjetoAluguel.Domain.Entities;
 
 namespace ProjetoAluguel.Application.Commands.Property
 {

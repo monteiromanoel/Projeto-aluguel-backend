@@ -40,5 +40,11 @@ namespace ProjetoAluguel.Controllers.Controllers
 
             return Ok(User);
         }
+
+        [HttpPost("create")]
+        public async Task<IActionResult> CreateUser()
+        {
+            return Ok("CreateUser not implemented yet");
+        }
     }
 }

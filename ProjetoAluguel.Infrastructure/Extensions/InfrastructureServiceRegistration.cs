@@ -41,6 +41,7 @@ namespace ProjetoAluguel.Infrastructure.Extensions
             services.AddScoped<IPropertyRepository, PropertyRepository>();
             services.AddScoped<IContractRepository, ContractRepository>();
             services.AddScoped<IPaymentRepository, PaymentRepository>();
+            services.AddScoped<IAddressRepository, AddressRepository>();
 
             // Registrar Serviços de Infraestrutura
             services.AddScoped<IEmailService, EmailService>();
@@ -80,6 +81,7 @@ namespace ProjetoAluguel.Infrastructure.Extensions
         IPropertyRepository Properties { get; }
         IContractRepository Contracts { get; }
         IPaymentRepository Payments { get; }
+        IAddressRepository Addresses { get; }
         Task<int> SaveChangesAsync();
         Task BeginTransactionAsync();
         Task CommitTransactionAsync();

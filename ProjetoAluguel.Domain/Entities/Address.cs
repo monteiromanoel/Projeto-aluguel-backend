@@ -1,4 +1,4 @@
-﻿namespace ProjetoAluguel.Domain.ValueObjects
+﻿namespace ProjetoAluguel.Domain.Entities
 {
     public class Address
     {
@@ -13,10 +13,10 @@
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
 
-        public Address() 
+        public Address()
         {
-            CreatedAt = DateTime.Now;
-            UpdatedAt = DateTime.Now;
+            CreatedAt = DateTime.UtcNow;
+            UpdatedAt = DateTime.UtcNow;
         }
     }
 }
