@@ -1,6 +1,4 @@
-﻿using ProjetoAluguel.Domain.ValueObjects;
-
-namespace ProjetoAluguel.Domain.Entities
+﻿namespace ProjetoAluguel.Domain.Entities
 {
     public class Property
     {
@@ -12,7 +10,7 @@ namespace ProjetoAluguel.Domain.Entities
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
 
-        public Property() 
+        public Property()
         {
 
         }

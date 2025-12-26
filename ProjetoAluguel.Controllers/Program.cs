@@ -1,3 +1,4 @@
+using ProjetoAluguel.Infrastructure.Configuration;
 
 namespace ProjetoAluguel.Controllers
 {
@@ -7,7 +8,7 @@ namespace ProjetoAluguel.Controllers
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
+            builder.Services.ConfigureServices(builder.Configuration);
 
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -26,7 +27,6 @@ namespace ProjetoAluguel.Controllers
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
-
 
             app.MapControllers();
 

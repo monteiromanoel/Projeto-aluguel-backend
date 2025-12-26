@@ -1,8 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using ProjetoAluguel.Domain.Entities;
-using ProjetoAluguel.Domain.ValueObjects;
-using System.Linq;
 
 namespace ProjetoAluguel.Infrastructure.Data
 {
@@ -151,16 +149,15 @@ namespace ProjetoAluguel.Infrastructure.Data
                 entity.Property(e => e.ContactType).IsRequired();
                 entity.Property(e => e.ContactValue).IsRequired().HasMaxLength(100);
                 entity.Property(e => e.UserId).IsRequired();
-                entity.Property(e => e.IsPrimary).IsRequired();
-                entity.Property(e => e.CreatedAt).IsRequired();
-                entity.Property(e => e.UpdatedAt).IsRequired();
-
-                // Relacionamento com User
                 entity.HasOne<User>()
                     .WithMany(u => u.Contacts)
                     .HasForeignKey(e => e.UserId)
                     .OnDelete(DeleteBehavior.Cascade);
+                entity.Property(e => e.IsPrimary).IsRequired();
+                entity.Property(e => e.CreatedAt).IsRequired();
+                entity.Property(e => e.UpdatedAt).IsRequired();
             });
+
         }
     }
 }

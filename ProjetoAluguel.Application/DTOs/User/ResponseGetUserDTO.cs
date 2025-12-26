@@ -1,6 +1,5 @@
 ﻿using ProjetoAluguel.Domain.Entities;
 using ProjetoAluguel.Domain.Enums;
-using ProjetoAluguel.Domain.ValueObjects;
 
 namespace ProjetoAluguel.Application.DTOs.User
 {
@@ -10,8 +9,8 @@ namespace ProjetoAluguel.Application.DTOs.User
         public string Name { get; set; }
         public string Document { get; set; }
         public UserTypeEnum UserType { get; set; }
-        public List<Contact> Contacts { get; set; } = new List<Contact>();
-        public Address? Address { get; set; }
+        public List<Domain.Entities.Contact> Contacts { get; set; } = new List<Domain.Entities.Contact>();
+        public Domain.Entities.Address? Address { get; set; }
 
         public async Task<ResponseGetUserDTO> FromEntity(Domain.Entities.User user)
         { 

@@ -1,5 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using ProjetoAluguel.Application.Commands.User;
+using ProjetoAluguel.Application.DTOs.User;
 using ProjetoAluguel.Application.Queries.User;
 using ProjetoAluguel.Controllers.Controllers.Base;
 
@@ -37,9 +39,12 @@ namespace ProjetoAluguel.Controllers.Controllers
         }
 
         [HttpPost("create")]
-        public async Task<IActionResult> CreateUser()
+        public async Task<IActionResult> CreateUser(CreateUserDTO createUserDto)
         {
-            return Ok("CreateUser not implemented yet");
+            var command = new CreateUserCommand(createUserDto);
+            var userId = await _mediator.Send(command);
+
+            return CreatedAtAction(nameof(GetUserById), new { id = userId }, userId);
         }
     }
 }

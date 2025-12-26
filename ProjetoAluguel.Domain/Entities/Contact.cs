@@ -1,6 +1,6 @@
-﻿using ProjetoAluguel.Domain.Enums;
+using ProjetoAluguel.Domain.Enums;
 
-namespace ProjetoAluguel.Domain.ValueObjects
+namespace ProjetoAluguel.Domain.Entities
 {
     public class Contact
     {
@@ -17,3 +17,4 @@ namespace ProjetoAluguel.Domain.ValueObjects
         }
     }
 }
+

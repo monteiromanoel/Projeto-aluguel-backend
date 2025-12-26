@@ -15,8 +15,7 @@
 
         public Address()
         {
-            CreatedAt = DateTime.UtcNow;
-            UpdatedAt = DateTime.UtcNow;
+
         }
     }
 }

@@ -1,5 +1,4 @@
 ﻿using ProjetoAluguel.Domain.Enums;
-using ProjetoAluguel.Domain.ValueObjects;
 
 namespace ProjetoAluguel.Domain.Entities
 {

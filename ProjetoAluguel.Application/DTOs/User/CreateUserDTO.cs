@@ -1,6 +1,6 @@
-﻿using ProjetoAluguel.Domain.Entities;
+﻿using ProjetoAluguel.Application.DTOs.Address;
+using ProjetoAluguel.Application.DTOs.Contact;
 using ProjetoAluguel.Domain.Enums;
-using ProjetoAluguel.Domain.ValueObjects;
 
 namespace ProjetoAluguel.Application.DTOs.User
 {
@@ -9,7 +9,7 @@ namespace ProjetoAluguel.Application.DTOs.User
         public string Name { get; set; }
         public string Document { get; set; }
         public UserTypeEnum UserType { get; set; }
-        public Address? LandlordAddress { get; set; }
-        public Contact[] Contacts { get; set; }
+        public CreateAddressDto? LandlordAddress { get; set; }
+        public CreateContactDto[] Contacts { get; set; }
     }
 }
