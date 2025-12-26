@@ -19,6 +19,7 @@ namespace ProjetoAluguel.Application.DTOs.User
             this.Document = user.Document;
             this.UserType = user.UserType;
             this.Contacts = user.Contacts;
+            this.Address = user.Address;
             return this;
         }
     }
