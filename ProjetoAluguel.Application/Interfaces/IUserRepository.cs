@@ -8,7 +8,7 @@ namespace ProjetoAluguel.Application.Interfaces
         Task<User> GetByIdAsync(Guid id);
         Task<List<User>> GetByTypeAsync(UserTypeEnum userType);
         Task<User> CreateAsync(User user);
-        Task<User> UpdateAsync(User user);
+        Task<bool> UpdateAsync(User user);
         Task<bool> DeleteAsync(Guid id);
         Task<User> GetUserByDocumentAsync(string document);
     }

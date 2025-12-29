@@ -44,7 +44,17 @@ namespace ProjetoAluguel.Controllers.Controllers
             var command = new CreateUserCommand(createUserDto);
             var userId = await _mediator.Send(command);
 
-            return CreatedAtAction(nameof(GetUserById), new { id = userId }, userId);
+            return Ok($"User {userId} created.");
+        }
+
+        [HttpPut("update")]
+        public async Task<IActionResult> UpdateUser (Guid id, UpdateUserDto updateUserDto)
+        {
+            var command = new UpdateUserCommand(id, updateUserDto);
+            var result = await _mediator.Send(command);
+            if (!result)
+                return NotFound();
+            return Ok($"User {id} updated.");
         }
     }
 }

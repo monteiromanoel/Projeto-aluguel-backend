@@ -3,7 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 using MediatR;
-using ProjetoAluguel.Application.Handlers.User;
+using ProjetoAluguel.Application.Behaviors;
 
 namespace ProjetoAluguel.Application.Extensions
 {
@@ -11,12 +11,16 @@ namespace ProjetoAluguel.Application.Extensions
     {
         public static IServiceCollection AddApplicationServices(this IServiceCollection services, IConfiguration configuration)
         {
-            // Registrar MediatR - usando um tipo do assembly para garantir que o assembly correto seja usado
-            // Na versão 12.x, podemos usar diretamente o assembly
-            services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(CreateUserHandler).Assembly));
-
             // Registrar FluentValidation
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
+
+            // Registrar MediatR
+            services.AddMediatR(cfg =>
+            {
+                cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
+                // Registrar Behavior de validação
+                cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+            });
 
             // Registrar AutoMapper (se necessário)
             // services.AddAutoMapper(Assembly.GetExecutingAssembly());

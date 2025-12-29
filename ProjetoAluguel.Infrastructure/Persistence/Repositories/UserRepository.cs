@@ -47,12 +47,12 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
             return user;
         }
 
-        public async Task<User> UpdateAsync(User user)
+        public async Task<bool> UpdateAsync(User user)
         {
             user.UpdatedAt = DateTime.UtcNow;
             _context.Users.Update(user);
             await _context.SaveChangesAsync();
-            return user;
+            return true;
         }
 
         public async Task<bool> DeleteAsync(Guid id)
