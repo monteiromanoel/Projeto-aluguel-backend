@@ -8,15 +8,15 @@ namespace ProjetoAluguel.Controllers.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class ProprietyController : BaseController
+    public class PropertyController : BaseController
     {
-        public ProprietyController(IMediator mediator) : base(mediator) { }
+        public PropertyController(IMediator mediator) : base(mediator) { }
 
-        [HttpPost]
+        [HttpPost("create")]
         public async Task<IActionResult> CreateProperty([FromBody] CreatePropertyCommand command)
         { 
             var PropertyId = await _mediator.Send(command);
-            return CreatedAtAction(nameof(PropertyId), new { id = PropertyId }, PropertyId);
+            return Ok($"Property {PropertyId} created.");
         }
 
         [HttpGet("{id}")]
