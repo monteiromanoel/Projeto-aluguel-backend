@@ -59,6 +59,41 @@ namespace ProjetoAluguel.Application.Handlers.User
 
         private async Task<Guid> CreateAddressUser(CreateAddressDto addressToCreate)
         {
+            Address address = AddressToEntity(addressToCreate);
+
+            var createdAddress = await _addressRepository.CreateAsync(address);
+
+            return createdAddress == null ? throw new Exception("Erro ao criar o endereço do locador.") : createdAddress.Id;
+        }
+
+        private async Task CreateContactsUser(Guid userId, CreateContactDto[] contactsToCreate)
+        {
+            var contacts = new List<Contact>();
+            foreach (var contactDto in contactsToCreate)
+            { 
+                var contact = ContactToEntity(userId, contactDto);
+                contacts.Add(contact);
+            }
+            
+            await _contactRepository.CreateRangeAsync(contacts);
+        }
+
+        private static Contact ContactToEntity(Guid userId, CreateContactDto dto)
+        {
+            return new Contact
+            {
+                Id = Guid.NewGuid(),
+                UserId = userId,
+                ContactType = dto.ContactType,
+                ContactValue = dto.ContactValue,
+                IsPrimary = dto.IsPrimary,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+        }
+
+        private static Address AddressToEntity(CreateAddressDto addressToCreate)
+        {
             Address address = new()
             {
                 Id = Guid.NewGuid(),
@@ -73,21 +108,7 @@ namespace ProjetoAluguel.Application.Handlers.User
                 UpdatedAt = DateTime.UtcNow
             };
 
-            var createdAddress = await _addressRepository.CreateAsync(address);
-
-            return createdAddress == null ? throw new Exception("Erro ao criar o endereço do locador.") : createdAddress.Id;
-        }
-
-        private async Task CreateContactsUser(Guid userId, CreateContactDto[] contactsToCreate)
-        {
-            var contacts = new List<Contact>();
-            foreach (var contactDto in contactsToCreate)
-            { 
-                var contact = CreateContactDto.ToEntity(userId, contactDto);
-                contacts.Add(contact);
-            }
-            
-            await _contactRepository.CreateRangeAsync(contacts);
+            return address;
         }
     }
 }
