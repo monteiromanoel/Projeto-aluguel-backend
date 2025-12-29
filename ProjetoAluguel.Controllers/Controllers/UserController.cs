@@ -42,9 +42,9 @@ namespace ProjetoAluguel.Controllers.Controllers
         public async Task<IActionResult> CreateUser(CreateUserDTO createUserDto)
         {
             var command = new CreateUserCommand(createUserDto);
-            var userId = await _mediator.Send(command);
+            await _mediator.Send(command);
 
-            return Ok($"User {userId} created.");
+            return Created();
         }
 
         [HttpPut("update")]

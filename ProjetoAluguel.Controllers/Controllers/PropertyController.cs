@@ -15,8 +15,8 @@ namespace ProjetoAluguel.Controllers.Controllers
         [HttpPost("create")]
         public async Task<IActionResult> CreateProperty([FromBody] CreatePropertyCommand command)
         { 
-            var PropertyId = await _mediator.Send(command);
-            return Ok($"Property {PropertyId} created.");
+            await _mediator.Send(command);
+            return Created();
         }
 
         [HttpGet("{id}")]

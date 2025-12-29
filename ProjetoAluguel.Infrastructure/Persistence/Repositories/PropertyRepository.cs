@@ -17,6 +17,7 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
         public async Task<Property> GetByIdAsync(Guid id)
         {
             return await _context.Properties
+                .Include(u => u.Address)
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
 
