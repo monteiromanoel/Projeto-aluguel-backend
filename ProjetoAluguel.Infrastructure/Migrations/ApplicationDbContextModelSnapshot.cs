@@ -34,7 +34,6 @@ namespace ProjetoAluguel.Infrastructure.Migrations
                         .HasColumnType("character varying(100)");
 
                     b.Property<string>("Complement")
-                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
@@ -210,7 +209,6 @@ namespace ProjetoAluguel.Infrastructure.Migrations
                         .HasColumnType("character varying(1000)");
 
                     b.Property<string>("ImagesUrl")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<Guid>("LandlordId")

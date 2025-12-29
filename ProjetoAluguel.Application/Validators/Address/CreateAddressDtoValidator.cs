@@ -31,7 +31,6 @@ namespace ProjetoAluguel.Application.Validators.Address
                 .MaximumLength(10).WithMessage("O campo ZipCode deve ter no máximo 10 caracteres.");
 
             RuleFor(x => x.Complement)
-                .NotEmpty().WithMessage("O campo Complement é obrigatório.")
                 .MaximumLength(100).WithMessage("O campo Complement deve ter no máximo 100 caracteres.");
         }
     }
