@@ -41,6 +41,7 @@ namespace ProjetoAluguel.Controllers.Controllers
             return Ok(properties);
         }
 
+        // todo
         [HttpGet("contract/{contractId}")]
         public async Task<IActionResult> GetPropertyByContract(Guid contractId)
         {
@@ -51,5 +52,7 @@ namespace ProjetoAluguel.Controllers.Controllers
                 return NotFound();
             return Ok(property);
         }
+
+
     }
 }

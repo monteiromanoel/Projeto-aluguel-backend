@@ -17,6 +17,7 @@ namespace ProjetoAluguel.Infrastructure.Data
         public DbSet<Payment> Payments { get; set; }
         public DbSet<Address> Addresses { get; set; }
         public DbSet<Contact> Contacts { get; set; }
+        public DbSet<ContractTemplate> ContractTemplate { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -72,6 +73,19 @@ namespace ProjetoAluguel.Infrastructure.Data
                     ));
             });
 
+            // Configuração da entidade de template de contratos
+            modelBuilder.Entity<ContractTemplate>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.ContractId).IsRequired();
+                entity.Property(e => e.Content).IsRequired();
+                entity.Property(e => e.Version).IsRequired();
+                entity.HasOne<Contract>()
+                    .WithMany()
+                    .HasForeignKey(e => e.ContractId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
             // Configuração da entidade Contract
             modelBuilder.Entity<Contract>(entity =>
             {
@@ -79,6 +93,7 @@ namespace ProjetoAluguel.Infrastructure.Data
                 entity.Property(e => e.PropertyId).IsRequired();
                 entity.Property(e => e.TenantId).IsRequired();
                 entity.Property(e => e.StartDate).IsRequired();
+                entity.Property(e => e.EndDate).IsRequired();
                 entity.Property(e => e.ContractTime).IsRequired();
                 entity.Property(e => e.MonthlyRent).IsRequired().HasColumnType("decimal(18,2)");
                 entity.Property(e => e.DepositAmount).IsRequired().HasColumnType("decimal(18,2)");
@@ -88,15 +103,15 @@ namespace ProjetoAluguel.Infrastructure.Data
                 entity.Property(e => e.UpdatedAt).IsRequired();
 
                 // Relacionamento com Property
-                entity.HasOne<Property>()
+                entity.HasOne(c => c.Property)
                     .WithMany()
-                    .HasForeignKey(e => e.PropertyId)
+                    .HasForeignKey(c => c.PropertyId)
                     .OnDelete(DeleteBehavior.Restrict);
 
                 // Relacionamento com User (Tenant)
-                entity.HasOne<User>()
+                entity.HasOne(c => c.Tenant)
                     .WithMany()
-                    .HasForeignKey(e => e.TenantId)
+                    .HasForeignKey(c => c.TenantId)
                     .OnDelete(DeleteBehavior.Restrict);
             });
 

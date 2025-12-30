@@ -12,11 +12,12 @@ namespace ProjetoAluguel.Controllers.Controllers
     {
         public ContractController(IMediator mediator) : base(mediator) { }
 
-        [HttpPost]
+        [HttpPost("create")]
         public async Task<IActionResult> CreateContract([FromBody] CreateContractCommand command)
         {
-            var contractId = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetContract), new { id = contractId }, contractId);
+            await _mediator.Send(command);
+
+            return Created();
         }
 
         [HttpPut("{id}/status")]

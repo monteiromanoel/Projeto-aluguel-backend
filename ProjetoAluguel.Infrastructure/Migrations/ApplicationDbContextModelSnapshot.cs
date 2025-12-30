@@ -119,6 +119,9 @@ namespace ProjetoAluguel.Infrastructure.Migrations
                     b.Property<decimal>("DepositAmount")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
@@ -219,6 +222,8 @@ namespace ProjetoAluguel.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AddressId");
+
                     b.HasIndex("LandlordId");
 
                     b.ToTable("Properties");
@@ -274,17 +279,21 @@ namespace ProjetoAluguel.Infrastructure.Migrations
 
             modelBuilder.Entity("ProjetoAluguel.Domain.Entities.Contract", b =>
                 {
-                    b.HasOne("ProjetoAluguel.Domain.Entities.Property", null)
+                    b.HasOne("ProjetoAluguel.Domain.Entities.Property", "Property")
                         .WithMany()
                         .HasForeignKey("PropertyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("ProjetoAluguel.Domain.Entities.User", null)
+                    b.HasOne("ProjetoAluguel.Domain.Entities.User", "Tenant")
                         .WithMany()
                         .HasForeignKey("TenantId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Property");
+
+                    b.Navigation("Tenant");
                 });
 
             modelBuilder.Entity("ProjetoAluguel.Domain.Entities.Payment", b =>
@@ -304,11 +313,19 @@ namespace ProjetoAluguel.Infrastructure.Migrations
 
             modelBuilder.Entity("ProjetoAluguel.Domain.Entities.Property", b =>
                 {
+                    b.HasOne("ProjetoAluguel.Domain.Entities.Address", "Address")
+                        .WithMany()
+                        .HasForeignKey("AddressId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("ProjetoAluguel.Domain.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("LandlordId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Address");
                 });
 
             modelBuilder.Entity("ProjetoAluguel.Domain.Entities.User", b =>
