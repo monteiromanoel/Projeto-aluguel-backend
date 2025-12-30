@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using ProjetoAluguel.Application.Commands.Property;
+using ProjetoAluguel.Application.DTOs.Property;
 using ProjetoAluguel.Application.Queries.Property;
 using ProjetoAluguel.Controllers.Controllers.Base;
 
@@ -20,6 +21,7 @@ namespace ProjetoAluguel.Controllers.Controllers
         }
 
         [HttpGet("{id}")]
+        [ProducesResponseType(typeof(ResponseGetPropertyDto), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetProperty(Guid id)
         {
             var query = new GetPropertyByIdQuery { Id = id };

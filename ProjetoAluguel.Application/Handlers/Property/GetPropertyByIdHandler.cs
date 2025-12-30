@@ -30,6 +30,7 @@ namespace ProjetoAluguel.Application.Handlers.Property
                 LandlordId = property.LandlordId,
                 Address = new ResultAddressDto
                 {
+                    Id = property.Address.Id,
                     Street = property.Address.Street,
                     District = property.Address.District,
                     City = property.Address.City,

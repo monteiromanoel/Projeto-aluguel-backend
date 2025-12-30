@@ -25,6 +25,7 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
         {
             return await _context.Properties
                 .Where(p => p.LandlordId == landlordId)
+                .Include(p => p.Address)
                 .ToListAsync();
         }
 
