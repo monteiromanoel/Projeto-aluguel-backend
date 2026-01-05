@@ -24,6 +24,8 @@ namespace ProjetoAluguel.Application.Handlers.Contract
             
             var property = await _propertyRepository.GetByIdAsync(request.PropertyId) ?? throw new KeyNotFoundException("Property not found.");
 
+            // recuperar o template de contrato mais recente associado à propriedade
+
             var contract = new Domain.Entities.Contract(
                 request.PropertyId,
                 request.TenantId,

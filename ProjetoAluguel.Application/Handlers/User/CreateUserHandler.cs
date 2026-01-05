@@ -36,19 +36,16 @@ namespace ProjetoAluguel.Application.Handlers.User
                 UpdatedAt = DateTime.UtcNow
             };
 
-            // Criar o usuário primeiro para ter o ID
             var createdUser = await _userRepository.CreateAsync(user);
 
-            // Criar os contatos se houver
             if (request.CreateUserDTO.Contacts != null && request.CreateUserDTO.Contacts.Length > 0)
             {
                 await CreateContactsUser(createdUser.Id, request.CreateUserDTO.Contacts);
             }
 
-            // Criar endereço se for Landlord
             if (user.UserType == Domain.Enums.UserTypeEnum.Landlord && request.CreateUserDTO.LandlordAddress != null)
             {
-                Guid createdAddressId = await CreateAddressUser(request.CreateUserDTO.LandlordAddress);
+                Guid createdAddressId = await CreateAddressUser(request.CreateUserDTO.LandlordAddress, cancellationToken);
 
                 user.AddressId = createdAddressId;
                 await _userRepository.UpdateAsync(user);
@@ -57,11 +54,11 @@ namespace ProjetoAluguel.Application.Handlers.User
             return createdUser.Id;
         }
 
-        private async Task<Guid> CreateAddressUser(CreateAddressDto addressToCreate)
+        private async Task<Guid> CreateAddressUser(CreateAddressDto addressToCreate, CancellationToken cancellationToken)
         {
             Address address = AddressToEntity(addressToCreate);
 
-            var createdAddress = await _addressRepository.CreateAsync(address);
+            var createdAddress = await _addressRepository.CreateAsync(address, cancellationToken);
 
             return createdAddress == null ? throw new Exception("Erro ao criar o endereço do locador.") : createdAddress.Id;
         }

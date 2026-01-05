@@ -16,9 +16,19 @@ namespace ProjetoAluguel.Domain.Entities
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
 
-        public Property()
-        {
+        protected Property() { }
 
+        public Property(Guid landlordId, PropertyTypeEnum propertyType, decimal? condoFee, decimal? propertyTax, string description, List<string>? imagesUrl)
+        {
+            Id = Guid.NewGuid();
+            LandlordId = landlordId;
+            PropertyType = propertyType;
+            CondoFee = condoFee;
+            PropertyTax = propertyTax;
+            Description = description;
+            ImagesUrl = imagesUrl;
+            CreatedAt = DateTime.UtcNow;
+            UpdatedAt = DateTime.UtcNow;
         }
     }
 }

@@ -17,10 +17,10 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
             return await _context.Addresses.FindAsync(id);
         }
 
-        public async Task<Address> CreateAsync(Address address)
+        public async Task<Address> CreateAsync(Address address, CancellationToken cancellationToken)
         {
             _context.Addresses.Add(address);
-            await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(cancellationToken);
             return address;
         }
 

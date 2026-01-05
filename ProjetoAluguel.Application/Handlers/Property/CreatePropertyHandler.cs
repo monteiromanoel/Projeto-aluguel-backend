@@ -18,15 +18,13 @@ namespace ProjetoAluguel.Application.Handlers.Property
 
         public async Task<Guid> Handle(CreatePropertyCommand request, CancellationToken cancellationToken)
         {
-            var property = new Domain.Entities.Property
-            {
-                Id = Guid.NewGuid(),
-                Description = request.CreatePropertyDto.Description,
-                ImagesUrl = request.CreatePropertyDto.ImagesUrl ?? new List<string>(),
-                LandlordId = request.CreatePropertyDto.LandlordId,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            };
+            var property = new Domain.Entities.Property(
+                request.CreatePropertyDto.LandlordId,
+                request.CreatePropertyDto.PropertyType,
+                request.CreatePropertyDto.CondoFee,
+                request.CreatePropertyDto.PropertyTax,
+                request.CreatePropertyDto.Description,
+                request.CreatePropertyDto.ImagesUrl);
 
             Address address = new()
             {
@@ -42,7 +40,8 @@ namespace ProjetoAluguel.Application.Handlers.Property
                 UpdatedAt = DateTime.UtcNow
             };
 
-            var createdAddress = await _addressRepository.CreateAsync(address);
+            var createdAddress = await _addressRepository.CreateAsync(address, cancellationToken) ?? throw new Exception("Failed to create address. Aborting PropertyCreationHandler");
+            
             property.AddressId = createdAddress.Id;
 
             var createdProperty = await _propertyRepository.CreateAsync(property);
