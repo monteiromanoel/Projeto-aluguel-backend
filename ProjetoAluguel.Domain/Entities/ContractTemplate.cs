@@ -3,8 +3,9 @@
     public class ContractTemplate
     {
         public Guid Id { get; set; }
-        public Guid ContractId { get; set; }
-        public string Content { get; set; }
-        public int Version { get; set; }
+        public string Name { get; set; }
+        public bool IsActive { get; set; }
+
+        public ICollection<ContractTemplateVersion> Versions { get; set; }
     }
 }

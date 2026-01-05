@@ -24,19 +24,16 @@ namespace ProjetoAluguel.Application.Handlers.Contract
             
             var property = await _propertyRepository.GetByIdAsync(request.PropertyId) ?? throw new KeyNotFoundException("Property not found.");
 
-            var contract = new Domain.Entities.Contract
-            {
-                PropertyId = request.PropertyId,
-                TenantId = request.TenantId,
-                StartDate = request.StartDate,
-                ContractTime = request.ContractTime,
-                MonthlyRent = request.MonthlyRent,
-                DepositAmount = request.DepositAmount,
-                IsActive = true,
-                Version = 1,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            };
+            var contract = new Domain.Entities.Contract(
+                request.PropertyId,
+                request.TenantId,
+                request.StartDate,
+                request.ContractTime,
+                request.MonthlyRent,
+                request.DepositAmount,
+                Guid.NewGuid() // substituir pela lógica correta para obter o ContractTemplateVersionId
+                               //property.ContractTemplate.Versions.OrderByDescending(v => v.Version).First().Id
+            );
 
             contract.EndDate = Domain.Entities.Contract.CalculateEndDate(contract.StartDate, contract.ContractTime);
 

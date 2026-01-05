@@ -110,6 +110,9 @@ namespace ProjetoAluguel.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<Guid>("ContractTemplateVersionId")
+                        .HasColumnType("uuid");
+
                     b.Property<int>("ContractTime")
                         .HasColumnType("integer");
 
@@ -128,6 +131,9 @@ namespace ProjetoAluguel.Infrastructure.Migrations
                     b.Property<decimal>("MonthlyRent")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int>("PaymentDueDay")
+                        .HasColumnType("integer");
+
                     b.Property<Guid>("PropertyId")
                         .HasColumnType("uuid");
 
@@ -145,11 +151,66 @@ namespace ProjetoAluguel.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ContractTemplateVersionId");
+
                     b.HasIndex("PropertyId");
 
                     b.HasIndex("TenantId");
 
                     b.ToTable("Contracts");
+                });
+
+            modelBuilder.Entity("ProjetoAluguel.Domain.Entities.ContractTemplate", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ContractTemplates");
+                });
+
+            modelBuilder.Entity("ProjetoAluguel.Domain.Entities.ContractTemplateVersion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("ContractTemplateId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsCurrent")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Version")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContractTemplateId");
+
+                    b.ToTable("ContractTemplateVersions");
                 });
 
             modelBuilder.Entity("ProjetoAluguel.Domain.Entities.Payment", b =>
@@ -203,6 +264,9 @@ namespace ProjetoAluguel.Infrastructure.Migrations
                     b.Property<Guid>("AddressId")
                         .HasColumnType("uuid");
 
+                    b.Property<decimal?>("CondoFee")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -216,6 +280,12 @@ namespace ProjetoAluguel.Infrastructure.Migrations
 
                     b.Property<Guid>("LandlordId")
                         .HasColumnType("uuid");
+
+                    b.Property<decimal?>("PropertyTax")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("PropertyType")
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -245,6 +315,10 @@ namespace ProjetoAluguel.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
+
+                    b.Property<string>("IdRegistryDocument")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -279,6 +353,12 @@ namespace ProjetoAluguel.Infrastructure.Migrations
 
             modelBuilder.Entity("ProjetoAluguel.Domain.Entities.Contract", b =>
                 {
+                    b.HasOne("ProjetoAluguel.Domain.Entities.ContractTemplateVersion", "TemplateVersion")
+                        .WithMany()
+                        .HasForeignKey("ContractTemplateVersionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("ProjetoAluguel.Domain.Entities.Property", "Property")
                         .WithMany()
                         .HasForeignKey("PropertyId")
@@ -293,7 +373,20 @@ namespace ProjetoAluguel.Infrastructure.Migrations
 
                     b.Navigation("Property");
 
+                    b.Navigation("TemplateVersion");
+
                     b.Navigation("Tenant");
+                });
+
+            modelBuilder.Entity("ProjetoAluguel.Domain.Entities.ContractTemplateVersion", b =>
+                {
+                    b.HasOne("ProjetoAluguel.Domain.Entities.ContractTemplate", "Template")
+                        .WithMany("Versions")
+                        .HasForeignKey("ContractTemplateId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Template");
                 });
 
             modelBuilder.Entity("ProjetoAluguel.Domain.Entities.Payment", b =>
@@ -336,6 +429,11 @@ namespace ProjetoAluguel.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Address");
+                });
+
+            modelBuilder.Entity("ProjetoAluguel.Domain.Entities.ContractTemplate", b =>
+                {
+                    b.Navigation("Versions");
                 });
 
             modelBuilder.Entity("ProjetoAluguel.Domain.Entities.User", b =>

@@ -7,6 +7,7 @@ namespace ProjetoAluguel.Domain.Entities
         public Guid Id { get; set; }
         public string Name { get; set; }
         public string Document { get; set; }
+        public string IdRegistryDocument { get; set; }
         public UserTypeEnum UserType { get; set; }
         public List<Contact> Contacts { get; set; } = new List<Contact>();
         

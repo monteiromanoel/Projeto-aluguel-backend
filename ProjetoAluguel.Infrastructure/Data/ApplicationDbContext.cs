@@ -17,7 +17,8 @@ namespace ProjetoAluguel.Infrastructure.Data
         public DbSet<Payment> Payments { get; set; }
         public DbSet<Address> Addresses { get; set; }
         public DbSet<Contact> Contacts { get; set; }
-        public DbSet<ContractTemplate> ContractTemplate { get; set; }
+        public DbSet<ContractTemplate> ContractTemplates { get; set; }
+        public DbSet<ContractTemplateVersion> ContractTemplateVersions { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -49,6 +50,9 @@ namespace ProjetoAluguel.Infrastructure.Data
                 entity.Property(e => e.LandlordId).IsRequired();
                 entity.Property(e => e.CreatedAt).IsRequired();
                 entity.Property(e => e.UpdatedAt).IsRequired();
+                entity.Property(e => e.PropertyType).IsRequired();
+                entity.Property(e => e.CondoFee).HasColumnType("decimal(18,2)");
+                entity.Property(e => e.PropertyTax).HasColumnType("decimal(18,2)");
 
                 // Relacionamento com User (Landlord)
                 entity.HasOne<User>()
@@ -74,17 +78,11 @@ namespace ProjetoAluguel.Infrastructure.Data
             });
 
             // Configuração da entidade de template de contratos
-            modelBuilder.Entity<ContractTemplate>(entity =>
-            {
-                entity.HasKey(e => e.Id);
-                entity.Property(e => e.ContractId).IsRequired();
-                entity.Property(e => e.Content).IsRequired();
-                entity.Property(e => e.Version).IsRequired();
-                entity.HasOne<Contract>()
-                    .WithMany()
-                    .HasForeignKey(e => e.ContractId)
-                    .OnDelete(DeleteBehavior.Cascade);
-            });
+            modelBuilder.Entity<ContractTemplate>()
+                .HasMany(t => t.Versions)
+                .WithOne(v => v.Template)
+                .HasForeignKey(v => v.ContractTemplateId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             // Configuração da entidade Contract
             modelBuilder.Entity<Contract>(entity =>
@@ -99,6 +97,7 @@ namespace ProjetoAluguel.Infrastructure.Data
                 entity.Property(e => e.DepositAmount).IsRequired().HasColumnType("decimal(18,2)");
                 entity.Property(e => e.IsActive).IsRequired();
                 entity.Property(e => e.Version).IsRequired();
+                entity.Property(e => e.PaymentDueDay).IsRequired();
                 entity.Property(e => e.CreatedAt).IsRequired();
                 entity.Property(e => e.UpdatedAt).IsRequired();
 
@@ -112,6 +111,11 @@ namespace ProjetoAluguel.Infrastructure.Data
                 entity.HasOne(c => c.Tenant)
                     .WithMany()
                     .HasForeignKey(c => c.TenantId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(c => c.TemplateVersion)
+                    .WithMany()
+                    .HasForeignKey(c => c.ContractTemplateVersionId)
                     .OnDelete(DeleteBehavior.Restrict);
             });
 
