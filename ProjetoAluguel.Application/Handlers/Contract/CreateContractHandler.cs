@@ -33,6 +33,7 @@ namespace ProjetoAluguel.Application.Handlers.Contract
                 request.ContractTime,
                 request.MonthlyRent,
                 request.DepositAmount,
+                request.PaymentDueDay,
                 Guid.NewGuid() // substituir pela lógica correta para obter o ContractTemplateVersionId
                                //property.ContractTemplate.Versions.OrderByDescending(v => v.Version).First().Id
             );

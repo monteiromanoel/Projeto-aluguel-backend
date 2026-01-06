@@ -9,6 +9,7 @@
         public DateTime EndDate { get; set; }
         public int ContractTime { get; set; } // em meses
         public decimal MonthlyRent { get; set; }
+        public int PaymentDueDay { get; set; }
         public decimal DepositAmount { get; set; }
         public bool IsActive { get; set; }
         public int Version { get; set; }

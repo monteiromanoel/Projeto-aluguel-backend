@@ -32,6 +32,7 @@ public class Contract
         int contractTime, 
         decimal monthlyRent, 
         decimal depositAmount, 
+        int paymentDueDay,
         Guid contractTemplateVersionId
         )
     {
@@ -42,6 +43,7 @@ public class Contract
         ContractTime = contractTime;
         MonthlyRent = monthlyRent;
         DepositAmount = depositAmount;
+        PaymentDueDay = paymentDueDay;
         ContractTemplateVersionId = contractTemplateVersionId;
         EndDate = CalculateEndDate(startDate, contractTime);
         IsActive = true;

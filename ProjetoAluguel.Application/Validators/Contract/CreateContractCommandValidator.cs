@@ -21,6 +21,10 @@ namespace ProjetoAluguel.Application.Validators.Contract
                 .GreaterThan(0).WithMessage("O campo MonthlyRent deve ser maior que zero.");
             RuleFor(x => x.DepositAmount)
                 .GreaterThanOrEqualTo(0).WithMessage("O campo DepositAmount não pode ser negativo.");
+            RuleFor(x => x.PaymentDueDay) // validar melhor com meses do ano, como finalizando em 30, 28 ou 29 dias.
+                .GreaterThan(0)
+                .LessThan(32)
+                .WithMessage("O campo PaymentDueDay deve ser um dia de vencimento válido.");
         }
     }
 }
