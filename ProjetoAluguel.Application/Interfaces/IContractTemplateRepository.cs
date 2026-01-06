@@ -4,8 +4,8 @@ namespace ProjetoAluguel.Application.Interfaces
 {
     public interface IContractTemplateRepository
     {
-        Task<ContractTemplate> GetById(Guid id);
-        Task<ContractTemplate> GetByName (string name);
-
+        Task<ContractTemplate?> GetByIdAsync(Guid id);
+        Task<ContractTemplate?> GetByNameAsync(string name);
+        Task<bool> AddAsync(ContractTemplate template, CancellationToken cancellationToken);
     }
 }

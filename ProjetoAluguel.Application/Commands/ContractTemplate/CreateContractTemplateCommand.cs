@@ -1,17 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using MediatR;
 
 namespace ProjetoAluguel.Application.Commands.ContractTemplate
 {
-    public class CreateContractTemplateCommand
+    public class CreateContractTemplateCommand : IRequest<bool>
     {
         public string Name { get; set; }
         public bool IsActive { get; set; }
 
-        public CreateContractTemplateCommand(string name, bool isActive) 
+        public CreateContractTemplateCommand(string name, bool isActive)
         {
             Name = name;
             IsActive = isActive;

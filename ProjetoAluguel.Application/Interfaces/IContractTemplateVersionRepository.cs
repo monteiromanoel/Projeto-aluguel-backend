@@ -4,8 +4,9 @@ namespace ProjetoAluguel.Application.Interfaces
 {
     public interface IContractTemplateVersionRepository
     {
-        Task<ContractTemplateVersion> GetDefaultTemplateAsync();
-        Task<ContractTemplateVersion> GetContractVersionAsync(int version);
-        Task<ContractTemplateVersion> GetContractVersionByIdAsync(Guid id);
+        Task<ContractTemplateVersion?> GetByIdAsync(Guid id);
+        Task<ContractTemplateVersion?> GetCurrentByTemplateIdAsync(Guid templateId);
+        Task<ContractTemplateVersion?> GetByTemplateAndVersionAsync(Guid templateId, int version);
+        Task AddAsync(ContractTemplateVersion templateVersion);
     }
 }

@@ -43,6 +43,7 @@ namespace ProjetoAluguel.Infrastructure.Extensions
             services.AddScoped<IPaymentRepository, PaymentRepository>();
             services.AddScoped<IAddressRepository, AddressRepository>();
             services.AddScoped<IContactRepository, ContactRepository>();
+            services.AddScoped<IContractTemplateRepository, ContractTemplateRepository>();
 
             // Registrar Serviços de Infraestrutura
             services.AddScoped<IEmailService, EmailService>();

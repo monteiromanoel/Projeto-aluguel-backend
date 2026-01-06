@@ -1,18 +1,39 @@
-﻿using ProjetoAluguel.Application.Interfaces;
+﻿using Microsoft.EntityFrameworkCore;
+using ProjetoAluguel.Application.Interfaces;
 using ProjetoAluguel.Domain.Entities;
+using ProjetoAluguel.Infrastructure.Data;
 
 namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
 {
     public class ContractTemplateRepository : IContractTemplateRepository
     {
-        public Task<ContractTemplate> GetById(Guid id)
+        private readonly ApplicationDbContext _context;
+
+        public ContractTemplateRepository(ApplicationDbContext context)
         {
-            throw new NotImplementedException();
+            _context = context;
         }
 
-        public Task<ContractTemplate> GetByName(string name)
+        public async Task<ContractTemplate?> GetByIdAsync(Guid id)
         {
-            throw new NotImplementedException();
+            return await _context.ContractTemplates
+                .FirstOrDefaultAsync(ct => ct.Id == id);
+        }
+
+        public async Task<ContractTemplate?> GetByNameAsync(string name)
+        {
+            return await _context.ContractTemplates
+                .FirstOrDefaultAsync(ct => ct.Name == name);
+        }
+
+        public async Task<bool> AddAsync(ContractTemplate template, CancellationToken cancellationToken)
+        {
+            var createdTemplate = await _context.ContractTemplates.AddAsync(template, cancellationToken);
+            if (createdTemplate.Entity == null)
+                return false;
+            
+            await _context.SaveChangesAsync();
+            return true;
         }
     }
 }
