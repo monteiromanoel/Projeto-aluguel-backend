@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using ProjetoAluguel.Application.Commands.ContractTemplate;
+using ProjetoAluguel.Application.Commands.ContractTemplateVersion;
 using ProjetoAluguel.Controllers.Controllers.Base;
 
 namespace ProjetoAluguel.Controllers.Controllers
@@ -11,11 +12,18 @@ namespace ProjetoAluguel.Controllers.Controllers
     {
         public ContractTemplateController(IMediator mediator) : base(mediator) { }
 
-        [HttpPost("create")]
+        [HttpPost("create-template")]
         public async Task<IActionResult> CreateContractTemplate([FromBody] CreateContractTemplateCommand command)
         {
             await _mediator.Send(command);
 
+            return Created();
+        }
+
+        [HttpPost("create-template-version")]
+        public async Task<IActionResult> CreateContractTemplateVersion([FromBody] CreateContractTemplateVersionCommand command)
+        {
+            await _mediator.Send(command);
             return Created();
         }
     }

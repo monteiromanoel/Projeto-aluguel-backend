@@ -32,7 +32,7 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
             if (createdTemplate.Entity == null)
                 return false;
             
-            await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(cancellationToken);
             return true;
         }
     }

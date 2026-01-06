@@ -44,6 +44,7 @@ namespace ProjetoAluguel.Infrastructure.Extensions
             services.AddScoped<IAddressRepository, AddressRepository>();
             services.AddScoped<IContactRepository, ContactRepository>();
             services.AddScoped<IContractTemplateRepository, ContractTemplateRepository>();
+            services.AddScoped<IContractTemplateVersionRepository, ContractTemplateVersionRepository>();
 
             // Registrar Serviços de Infraestrutura
             services.AddScoped<IEmailService, EmailService>();
