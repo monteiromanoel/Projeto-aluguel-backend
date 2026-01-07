@@ -11,5 +11,6 @@ namespace ProjetoAluguel.Application.Commands.Contract
         public decimal MonthlyRent { get; set; }
         public decimal DepositAmount { get; set; }
         public int PaymentDueDay { get; set; }
-    }
+        public int ContractTemplateVersion { get; set; }
+        }
 }

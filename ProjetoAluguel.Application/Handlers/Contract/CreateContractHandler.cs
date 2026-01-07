@@ -10,12 +10,21 @@ namespace ProjetoAluguel.Application.Handlers.Contract
         private readonly IContractRepository _contractRepository;
         private readonly IUserRepository _userRepository;
         private readonly IPropertyRepository _propertyRepository;
+        private readonly IContractTemplateRepository _contractTemplateRepository;
+        private readonly IContractTemplateVersionRepository _contractTemplateVersionRepository;
 
-        public CreateContractHandler(IContractRepository contractRepository, IUserRepository userRepository, IPropertyRepository propertyRepository)
+        public CreateContractHandler(
+            IContractRepository contractRepository, 
+            IUserRepository userRepository, 
+            IPropertyRepository propertyRepository,
+            IContractTemplateRepository contractTemplateRepository,
+            IContractTemplateVersionRepository contractTemplateVersionRepository)
         {
             _contractRepository = contractRepository;
             _userRepository = userRepository;
             _propertyRepository = propertyRepository;
+            _contractTemplateRepository = contractTemplateRepository;
+            _contractTemplateVersionRepository = contractTemplateVersionRepository;
         }
 
         public async Task<Guid> Handle(CreateContractCommand request, CancellationToken cancellationToken)
@@ -24,7 +33,10 @@ namespace ProjetoAluguel.Application.Handlers.Contract
             
             var property = await _propertyRepository.GetByIdAsync(request.PropertyId) ?? throw new KeyNotFoundException("Property not found.");
 
-            // recuperar o template de contrato mais recente associado à propriedade
+            var template = await _contractTemplateRepository.GetByNameAsync(property.PropertyType.ToString().ToLowerInvariant());
+            
+            var templateVersion = await _contractTemplateVersionRepository.GetByTemplateAndVersionAsync(template.Id, request.ContractTemplateVersion)
+                ?? throw new KeyNotFoundException("Contract template version not found.");
 
             var contract = new Domain.Entities.Contract(
                 request.PropertyId,
@@ -34,15 +46,13 @@ namespace ProjetoAluguel.Application.Handlers.Contract
                 request.MonthlyRent,
                 request.DepositAmount,
                 request.PaymentDueDay,
-                Guid.NewGuid() // substituir pela lógica correta para obter o ContractTemplateVersionId
-                               //property.ContractTemplate.Versions.OrderByDescending(v => v.Version).First().Id
+                templateVersion.Id
             );
 
             contract.EndDate = Domain.Entities.Contract.CalculateEndDate(contract.StartDate, contract.ContractTime);
 
             var createdContract = await _contractRepository.CreateAsync(contract);
 
-            // montar o objeto do contrato após a criação com sucesso
             return createdContract.Id;
         }
     }
