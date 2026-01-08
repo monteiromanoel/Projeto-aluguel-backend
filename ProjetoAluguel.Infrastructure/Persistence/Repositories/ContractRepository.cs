@@ -59,5 +59,23 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
             await _context.SaveChangesAsync();
             return true;
         }
+
+        public async Task<Contract?> GetByIdForRenderingAsync(Guid id)
+        {
+            return await _context.Contracts
+                .Include(c => c.Tenant)
+                    .ThenInclude(t => t.Address)
+
+                .Include(c => c.Property)
+                    .ThenInclude(p => p.Address)
+
+                .Include(c => c.Property)
+                    .ThenInclude(p => p.Landlord)
+                        .ThenInclude(l => l.Address)
+
+                .Include(c => c.TemplateVersion)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(c => c.Id == id);
+        }
     }
 }

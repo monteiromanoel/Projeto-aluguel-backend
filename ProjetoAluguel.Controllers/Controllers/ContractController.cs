@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using ProjetoAluguel.Application.Commands.Contract;
 using ProjetoAluguel.Application.Queries.Contract;
 using ProjetoAluguel.Controllers.Controllers.Base;
+using ProjetoAluguel.Domain.Enums;
 
 namespace ProjetoAluguel.Controllers.Controllers
 {
@@ -50,6 +51,15 @@ namespace ProjetoAluguel.Controllers.Controllers
             var query = new GetActiveContractsByTenantQuery { TenantId = tenantId };
             var contracts = await _mediator.Send(query);
             return Ok(contracts);
+        }
+
+        [HttpPost("render-contract")]
+        public async Task<IActionResult> RenderContract(RenderingContractCommand request)
+        { 
+            var result = await _mediator.Send(request);
+            if (result == null)
+                return NotFound();
+            return Ok(result);
         }
     }
 }

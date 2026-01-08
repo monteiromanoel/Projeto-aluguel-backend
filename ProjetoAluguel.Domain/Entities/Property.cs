@@ -8,6 +8,7 @@ namespace ProjetoAluguel.Domain.Entities
         public Guid AddressId { get; set; }
         public Address Address { get; set; }
         public Guid LandlordId { get; set; }
+        public User Landlord { get; set; }
         public PropertyTypeEnum PropertyType { get; set; }
         public decimal? CondoFee { get; set; }
         public decimal? PropertyTax { get; set; }

@@ -333,8 +333,7 @@ namespace ProjetoAluguel.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AddressId")
-                        .IsUnique();
+                    b.HasIndex("AddressId");
 
                     b.HasIndex("Document")
                         .IsUnique();
@@ -409,23 +408,25 @@ namespace ProjetoAluguel.Infrastructure.Migrations
                     b.HasOne("ProjetoAluguel.Domain.Entities.Address", "Address")
                         .WithMany()
                         .HasForeignKey("AddressId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("ProjetoAluguel.Domain.Entities.User", null)
+                    b.HasOne("ProjetoAluguel.Domain.Entities.User", "Landlord")
                         .WithMany()
                         .HasForeignKey("LandlordId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Address");
+
+                    b.Navigation("Landlord");
                 });
 
             modelBuilder.Entity("ProjetoAluguel.Domain.Entities.User", b =>
                 {
                     b.HasOne("ProjetoAluguel.Domain.Entities.Address", "Address")
-                        .WithOne()
-                        .HasForeignKey("ProjetoAluguel.Domain.Entities.User", "AddressId")
+                        .WithMany()
+                        .HasForeignKey("AddressId")
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Address");

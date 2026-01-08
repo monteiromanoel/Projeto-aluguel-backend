@@ -31,9 +31,9 @@ namespace ProjetoAluguel.Infrastructure.Data
                 entity.Property(e => e.Name).IsRequired().HasMaxLength(200);
                 entity.Property(e => e.Document).IsRequired().HasMaxLength(20);
                 entity.Property(e => e.UserType).IsRequired();
-                entity.HasOne(e => e.Address)
-                    .WithOne()
-                    .HasForeignKey<User>(e => e.AddressId)
+                entity.HasOne(u => u.Address)
+                    .WithMany()
+                    .HasForeignKey(u => u.AddressId)
                     .IsRequired(false)
                     .OnDelete(DeleteBehavior.SetNull);
                 entity.Property(e => e.CreatedAt).IsRequired();
@@ -55,14 +55,16 @@ namespace ProjetoAluguel.Infrastructure.Data
                 entity.Property(e => e.PropertyTax).HasColumnType("decimal(18,2)");
 
                 // Relacionamento com User (Landlord)
-                entity.HasOne<User>()
+                entity.HasOne(p => p.Landlord)
                     .WithMany()
-                    .HasForeignKey(e => e.LandlordId)
+                    .HasForeignKey(p => p.LandlordId)
                     .OnDelete(DeleteBehavior.Restrict);
 
                 // Relacionamento com Address (Address)
-                entity.Property(e => e.AddressId)
-                    .IsRequired();
+                entity.HasOne(p => p.Address)
+                    .WithMany()
+                    .HasForeignKey(p => p.AddressId)
+                    .OnDelete(DeleteBehavior.Restrict);
 
                 // Configuração para ImagesUrl (List<string>)
                 entity.Property(e => e.ImagesUrl)

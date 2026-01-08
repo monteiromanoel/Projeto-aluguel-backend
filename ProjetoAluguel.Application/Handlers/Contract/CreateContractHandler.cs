@@ -1,7 +1,6 @@
 ﻿using MediatR;
 using ProjetoAluguel.Application.Commands.Contract;
 using ProjetoAluguel.Application.Interfaces;
-using ProjetoAluguel.Domain.Entities;
 
 namespace ProjetoAluguel.Application.Handlers.Contract
 {
@@ -14,8 +13,8 @@ namespace ProjetoAluguel.Application.Handlers.Contract
         private readonly IContractTemplateVersionRepository _contractTemplateVersionRepository;
 
         public CreateContractHandler(
-            IContractRepository contractRepository, 
-            IUserRepository userRepository, 
+            IContractRepository contractRepository,
+            IUserRepository userRepository,
             IPropertyRepository propertyRepository,
             IContractTemplateRepository contractTemplateRepository,
             IContractTemplateVersionRepository contractTemplateVersionRepository)
@@ -30,11 +29,13 @@ namespace ProjetoAluguel.Application.Handlers.Contract
         public async Task<Guid> Handle(CreateContractCommand request, CancellationToken cancellationToken)
         {
             var user = await _userRepository.GetByIdAsync(request.TenantId) ?? throw new KeyNotFoundException("Tenant not found.");
-            
+
             var property = await _propertyRepository.GetByIdAsync(request.PropertyId) ?? throw new KeyNotFoundException("Property not found.");
 
             var template = await _contractTemplateRepository.GetByNameAsync(property.PropertyType.ToString().ToLowerInvariant());
-            
+            if (template is null || !template.IsActive)
+                throw new KeyNotFoundException("Contract template not available.");
+
             var templateVersion = await _contractTemplateVersionRepository.GetByTemplateAndVersionAsync(template.Id, request.ContractTemplateVersion)
                 ?? throw new KeyNotFoundException("Contract template version not found.");
 
