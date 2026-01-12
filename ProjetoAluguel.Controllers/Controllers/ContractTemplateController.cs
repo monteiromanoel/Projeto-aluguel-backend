@@ -1,7 +1,9 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.Mapping;
 using ProjetoAluguel.Application.Commands.ContractTemplate;
 using ProjetoAluguel.Application.Commands.ContractTemplateVersion;
+using ProjetoAluguel.Application.DTOs.ContractTemplateVersion;
 using ProjetoAluguel.Controllers.Controllers.Base;
 
 namespace ProjetoAluguel.Controllers.Controllers
@@ -25,6 +27,14 @@ namespace ProjetoAluguel.Controllers.Controllers
         {
             await _mediator.Send(command);
             return Created();
+        }
+
+        [HttpPost("create-new-version")]
+        public async Task<IActionResult> CreateNewTemplateVersion([FromQuery] Guid id, [FromBody] CreateNewContractVersionDto dto)
+        {
+            var command = new CreateNewContractVersionCommand(id, dto);
+            await _mediator.Send(command);
+            return Ok($"Nova versão do contrato {id} criada com sucesso!");
         }
     }
 }

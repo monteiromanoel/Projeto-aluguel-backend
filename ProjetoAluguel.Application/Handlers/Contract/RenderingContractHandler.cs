@@ -3,7 +3,6 @@ using Microsoft.Extensions.Logging;
 using ProjetoAluguel.Application.Commands.Contract;
 using ProjetoAluguel.Application.DTOs.Contract;
 using ProjetoAluguel.Application.Interfaces;
-using ProjetoAluguel.Application.Queries.Contract;
 
 namespace ProjetoAluguel.Application.Handlers.Contract
 {
@@ -30,7 +29,7 @@ namespace ProjetoAluguel.Application.Handlers.Contract
             var contractToRender = await _contractRepository.GetByIdForRenderingAsync(request.Id)
                 ?? throw new KeyNotFoundException($"Contrato com ID {request.Id} não encontrado.");
 
-            ContractRenderingDto contractRenderingDto = 
+            ContractRenderingDto contractRenderingDto =
                 new(contractToRender.Property, contractToRender.Tenant, contractToRender.Property.Landlord, contractToRender, contractToRender.TemplateVersion.Content) { };
 
             // converte para json

@@ -40,5 +40,23 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
             return await _context.ContractTemplateVersions
                 .FirstOrDefaultAsync(ctv => ctv.ContractTemplateId == templateId && ctv.IsCurrent);
         }
+
+        public async Task<int> GetNextVersionNumberAsync(Guid templateId)
+        {
+            var maxVersion = await _context.ContractTemplateVersions
+                .Where(v => v.ContractTemplateId == templateId)
+                .MaxAsync(v => (int?)v.Version);
+
+            return (maxVersion ?? 0) + 1;
+        }
+
+        public async Task SetAllAsNotCurrentAsync(Guid templateId)
+        {
+            await _context.ContractTemplateVersions
+                .Where(v => v.ContractTemplateId == templateId && v.IsCurrent)
+                .ExecuteUpdateAsync(setters =>
+                    setters.SetProperty(v => v.IsCurrent, false)
+                           .SetProperty(v => v.UpdatedAt, DateTime.UtcNow));
+        }
     }
 }

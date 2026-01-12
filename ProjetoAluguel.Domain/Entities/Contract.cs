@@ -5,8 +5,8 @@ public class Contract
     public Guid PropertyId { get; set; }
     public Property Property { get; set; }
 
-    public Guid TenantId { get; set; }
-    public User Tenant { get; set; }
+    public Guid TenantId { get; set; } // dado de relacionamento
+    public User Tenant { get; set; } // dado de transição
 
     // Template utilizado
     public Guid ContractTemplateVersionId { get; set; }

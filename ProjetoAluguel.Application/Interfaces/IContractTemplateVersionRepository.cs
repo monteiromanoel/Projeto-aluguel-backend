@@ -7,6 +7,8 @@ namespace ProjetoAluguel.Application.Interfaces
         Task<ContractTemplateVersion?> GetByIdAsync(Guid id);
         Task<ContractTemplateVersion?> GetCurrentByTemplateIdAsync(Guid templateId);
         Task<ContractTemplateVersion?> GetByTemplateAndVersionAsync(Guid templateId, int version);
+        Task<int> GetNextVersionNumberAsync(Guid templateId);
+        Task SetAllAsNotCurrentAsync(Guid templateId);
         Task<bool> AddAsync(ContractTemplateVersion templateVersion, CancellationToken cancellationToken);
     }
 }

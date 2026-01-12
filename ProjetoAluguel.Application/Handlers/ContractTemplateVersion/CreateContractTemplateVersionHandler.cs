@@ -7,10 +7,10 @@ using System.Text.Json;
 
 namespace ProjetoAluguel.Application.Handlers.ContractTemplateVersion
 {
-    public class ContractTemplateVersionHandler : ICommandHandler<CreateContractTemplateVersionCommand, bool>
+    public class CreateContractTemplateVersionHandler : ICommandHandler<CreateContractTemplateVersionCommand, bool>
     {
         private readonly IContractTemplateVersionRepository _contractTemplateVersionRepository;
-        public ContractTemplateVersionHandler(IContractTemplateVersionRepository contractTemplateVersionRepository)
+        public CreateContractTemplateVersionHandler(IContractTemplateVersionRepository contractTemplateVersionRepository)
         {
             _contractTemplateVersionRepository = contractTemplateVersionRepository;
         }
