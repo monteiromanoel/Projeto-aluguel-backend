@@ -28,6 +28,11 @@ namespace ProjetoAluguel.Application.Handlers.User
             user.Document = request.Dto.Document;
             user.UpdatedAt = DateTime.UtcNow;
 
+            if (!string.IsNullOrEmpty(request.Dto.IdRegistryDocument))
+            {
+                user.IdRegistryDocument = request.Dto.IdRegistryDocument;
+            }
+
             if (user.UserType == UserTypeEnum.Landlord && request.Dto.LandlordAddress != null)
             {
                 var originalAddress = await _addressRepository.GetByIdAsync((Guid)user.AddressId);

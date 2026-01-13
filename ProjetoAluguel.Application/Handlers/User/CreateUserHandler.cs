@@ -36,6 +36,11 @@ namespace ProjetoAluguel.Application.Handlers.User
                 UpdatedAt = DateTime.UtcNow
             };
 
+            if (!string.IsNullOrEmpty(request.CreateUserDTO.IdRegistryDocument))
+            { 
+                user.IdRegistryDocument = request.CreateUserDTO.IdRegistryDocument;
+            }
+
             var createdUser = await _userRepository.CreateAsync(user);
 
             if (request.CreateUserDTO.Contacts != null && request.CreateUserDTO.Contacts.Length > 0)
