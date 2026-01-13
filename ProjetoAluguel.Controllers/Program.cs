@@ -1,4 +1,5 @@
 using ProjetoAluguel.Infrastructure.Configuration;
+using ProjetoAluguel.Infrastructure.Rendering;
 
 namespace ProjetoAluguel.Controllers
 {
@@ -9,9 +10,9 @@ namespace ProjetoAluguel.Controllers
             var builder = WebApplication.CreateBuilder(args);
 
             builder.Services.ConfigureServices(builder.Configuration);
-
+            builder.Services.AddRendering();
             builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+            
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 

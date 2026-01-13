@@ -5,7 +5,7 @@ using ProjetoAluguel.Application.Interfaces;
 using ProjetoAluguel.Infrastructure.Data;
 using ProjetoAluguel.Infrastructure.Persistence;
 using ProjetoAluguel.Infrastructure.Persistence.Repositories;
-using ProjetoAluguel.Infrastructure.Rendering;
+using ProjetoAluguel.Infrastructure.Rendering.Template;
 using ProjetoAluguel.Infrastructure.Services;
 
 namespace ProjetoAluguel.Infrastructure.Extensions
@@ -45,7 +45,7 @@ namespace ProjetoAluguel.Infrastructure.Extensions
             services.AddScoped<IContactRepository, ContactRepository>();
             services.AddScoped<IContractTemplateRepository, ContractTemplateRepository>();
             services.AddScoped<IContractTemplateVersionRepository, ContractTemplateVersionRepository>();
-            services.AddScoped<ITemplateRenderer, TemplateRenderer>();
+            services.AddScoped<ITemplateRenderer, ScribanTemplateRenderer>();
 
             // Registrar Serviços de Infraestrutura
             services.AddScoped<IEmailService, EmailService>();

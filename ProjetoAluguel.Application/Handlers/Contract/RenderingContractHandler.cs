@@ -11,15 +11,18 @@ namespace ProjetoAluguel.Application.Handlers.Contract
         private readonly ILogger<RenderingContractHandler> _logger;
         private readonly IContractRepository _contractRepository;
         private readonly ITemplateRenderer _templateRenderer;
+        private readonly IDocumentBuilderFactory _builder;
 
         public RenderingContractHandler(
             ILogger<RenderingContractHandler> logger,
             IContractRepository contractRepository,
-            ITemplateRenderer templateRenderer)
+            ITemplateRenderer templateRenderer,
+            IDocumentBuilderFactory builder)
         {
             _logger = logger;
             _contractRepository = contractRepository;
             _templateRenderer = templateRenderer;
+            _builder = builder;
         }
 
         public async Task<string> Handle(RenderingContractCommand request, CancellationToken cancellationToken)
@@ -33,13 +36,13 @@ namespace ProjetoAluguel.Application.Handlers.Contract
                 new(contractToRender.Property, contractToRender.Tenant, contractToRender.Property.Landlord, contractToRender, contractToRender.TemplateVersion.Content) { };
 
             // converte para json
-            var converted = _templateRenderer.BuildDocument(contractRenderingDto);
+            var buidedJson = _templateRenderer.BuildDocument(contractRenderingDto);
 
-            // monta o documento final conforme o tipo de renderização solicitado
+            var builder = _builder.Get(request.RenderingType);
+            var document = await builder.BuildAsync(buidedJson);
 
-            // Por enquanto, retornamos uma string de exemplo
-            await Task.CompletedTask; // Simular operação assíncrona
-            return $"Contrato renderizado com ID: {request.Id} e Tipo de Renderização: {request.RenderingType}";
+
+            return document;
         }
     }
 }
