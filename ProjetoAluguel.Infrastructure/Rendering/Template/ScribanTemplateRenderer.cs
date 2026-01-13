@@ -6,6 +6,13 @@ namespace ProjetoAluguel.Infrastructure.Rendering.Template
 {
     public class ScribanTemplateRenderer : ITemplateRenderer
     {
+        private readonly IDocumentFormatter _formatter;
+
+        public ScribanTemplateRenderer(IDocumentFormatter formatter)
+        {
+            _formatter = formatter;
+        }
+
         public string BuildDocument(ContractRenderingDto dto)
         {
             var template = Scriban.Template.Parse(dto.TemplateContent);
@@ -20,10 +27,10 @@ namespace ProjetoAluguel.Infrastructure.Rendering.Template
             {
                 contract = new
                 {
-                    contract.MonthlyRent,
-                    TwoMonthsRent = contract.MonthlyRent * 2,
-                    contract.StartDate,
-                    contract.EndDate,
+                    MonthlyRent = _formatter.Currency(contract.MonthlyRent),
+                    TwoMonthsRent = _formatter.Currency(contract.MonthlyRent * 2),
+                    StartDate = _formatter.DateFull(contract.StartDate),
+                    EndDate = _formatter.DateFull(contract.EndDate),
                     contract.ContractTime,
                     contract.PaymentDueDay
                 },
@@ -31,14 +38,16 @@ namespace ProjetoAluguel.Infrastructure.Rendering.Template
                 tenant = new
                 {
                     dto.Tenant.Name,
-                    dto.Tenant.Document,
+                    Document = _formatter.Document(dto.Tenant.Document),
+                    IdRegistryDocument = _formatter.IdRegistryDocument(dto.Tenant.IdRegistryDocument),
                     dto.Tenant.Address
                 },
 
                 landlord = new
                 {
                     dto.Landlord.Name,
-                    dto.Landlord.Document,
+                    Document = _formatter.Document(dto.Landlord.Document),
+                    IdRegistryDocument = _formatter.IdRegistryDocument(dto.Landlord.IdRegistryDocument),
                     dto.Landlord.Address
                 },
 

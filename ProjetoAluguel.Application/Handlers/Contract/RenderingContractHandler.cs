@@ -35,12 +35,10 @@ namespace ProjetoAluguel.Application.Handlers.Contract
             ContractRenderingDto contractRenderingDto =
                 new(contractToRender.Property, contractToRender.Tenant, contractToRender.Property.Landlord, contractToRender, contractToRender.TemplateVersion.Content) { };
 
-            // converte para json
             var buidedJson = _templateRenderer.BuildDocument(contractRenderingDto);
 
             var builder = _builder.Get(request.RenderingType);
             var document = await builder.BuildAsync(buidedJson);
-
 
             return document;
         }
