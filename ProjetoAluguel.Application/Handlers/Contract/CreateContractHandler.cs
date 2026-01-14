@@ -1,6 +1,6 @@
 ﻿using MediatR;
 using ProjetoAluguel.Application.Commands.Contract;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.Respository;
 
 namespace ProjetoAluguel.Application.Handlers.Contract
 {

@@ -1,6 +1,6 @@
 ﻿using ProjetoAluguel.Domain.Enums;
 
-namespace ProjetoAluguel.Application.Interfaces
+namespace ProjetoAluguel.Application.Interfaces.DocumentBuilder
 {
     public interface IDocumentBuilderFactory
     {

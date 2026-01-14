@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using ProjetoAluguel.Application.Interfaces;
-using ProjetoAluguel.Infrastructure.Rendering.DocumentGenerators;
+using ProjetoAluguel.Application.Interfaces.DocumentBuilder;
+using ProjetoAluguel.Infrastructure.Rendering.DocumentGenerators.RawText;
 using ProjetoAluguel.Infrastructure.Rendering.Factory;
 using ProjetoAluguel.Infrastructure.Rendering.Template;
 

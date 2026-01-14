@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.Respository;
 using ProjetoAluguel.Domain.Entities;
 using ProjetoAluguel.Domain.Enums;
 using ProjetoAluguel.Infrastructure.Data;

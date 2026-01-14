@@ -1,6 +1,11 @@
-﻿using ProjetoAluguel.Application.DTOs.Contract;
-using ProjetoAluguel.Application.Interfaces;
+﻿using Humanizer;
+using ProjetoAluguel.Application.Documents.RenderingDocument;
+using ProjetoAluguel.Application.DTOs.Contract;
+using ProjetoAluguel.Application.Interfaces.DocumentBuilder;
 using ProjetoAluguel.Domain.Entities;
+using ProjetoAluguel.Infrastructure.Rendering.Parsing;
+using Scriban;
+using System.Diagnostics.Contracts;
 
 namespace ProjetoAluguel.Infrastructure.Rendering.Template
 {
@@ -13,7 +18,7 @@ namespace ProjetoAluguel.Infrastructure.Rendering.Template
             _formatter = formatter;
         }
 
-        public string BuildDocument(ContractRenderingDto dto)
+        public RenderedDocument BuildDocument(ContractRenderingDto dto)
         {
             var template = Scriban.Template.Parse(dto.TemplateContent);
 
@@ -21,6 +26,15 @@ namespace ProjetoAluguel.Infrastructure.Rendering.Template
                 throw new InvalidOperationException(
                     string.Join(Environment.NewLine, template.Messages));
 
+            var model = BuildTemplateModel(dto);
+
+            var json = template.Render(model, member => member.Name);
+
+            return RenderedDocumentParser.Parse(json);
+        }
+
+        private object BuildTemplateModel(ContractRenderingDto dto)
+        {
             var contract = dto.Contract;
 
             var model = new
@@ -68,7 +82,7 @@ namespace ProjetoAluguel.Infrastructure.Rendering.Template
                 }
             };
 
-            return template.Render(model, member => member.Name);
+            return model;
         }
 
         private static string FormatAddress(Address address)

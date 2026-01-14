@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using ProjetoAluguel.Application.Commands.User;
 using ProjetoAluguel.Application.Common;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.Respository;
 using ProjetoAluguel.Domain.Enums;
 
 namespace ProjetoAluguel.Application.Handlers.User

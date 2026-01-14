@@ -1,6 +1,6 @@
 ﻿using ProjetoAluguel.Application.Commands.ContractTemplateVersion;
 using ProjetoAluguel.Application.Common;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.Respository;
 
 namespace ProjetoAluguel.Application.Handlers.ContractTemplateVersion
 {

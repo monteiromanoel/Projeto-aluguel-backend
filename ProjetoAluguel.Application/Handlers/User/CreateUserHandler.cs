@@ -3,7 +3,7 @@ using ProjetoAluguel.Application.Commands.User;
 using ProjetoAluguel.Application.Common;
 using ProjetoAluguel.Application.DTOs.Address;
 using ProjetoAluguel.Application.DTOs.Contact;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.Respository;
 using ProjetoAluguel.Domain.Entities;
 
 namespace ProjetoAluguel.Application.Handlers.User

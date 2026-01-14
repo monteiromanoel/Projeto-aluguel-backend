@@ -2,9 +2,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.DocumentBuilder;
+using ProjetoAluguel.Application.Interfaces.Respository;
 using ProjetoAluguel.Infrastructure.Data;
 using ProjetoAluguel.Infrastructure.Persistence;
 using ProjetoAluguel.Infrastructure.Persistence.Repositories;
+using ProjetoAluguel.Infrastructure.Rendering.DocumentGenerators.Pdf;
 using ProjetoAluguel.Infrastructure.Rendering.Formatting;
 using ProjetoAluguel.Infrastructure.Rendering.Template;
 using ProjetoAluguel.Infrastructure.Services;
@@ -46,13 +49,15 @@ namespace ProjetoAluguel.Infrastructure.Extensions
             services.AddScoped<IContactRepository, ContactRepository>();
             services.AddScoped<IContractTemplateRepository, ContractTemplateRepository>();
             services.AddScoped<IContractTemplateVersionRepository, ContractTemplateVersionRepository>();
-            services.AddScoped<ITemplateRenderer, ScribanTemplateRenderer>();
 
             // Registrar Serviços de Infraestrutura
-            services.AddScoped<IDocumentFormatter, PtBrDocumentFormatter>();
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IFileStorageService, FileStorageService>();
             services.AddScoped<ICacheService, CacheService>();
+            services.AddScoped<IDocumentFormatter, PtBrDocumentFormatter>();
+            services.AddScoped<ITemplateRenderer, ScribanTemplateRenderer>();
+            services.AddScoped<IDocumentBuilder, PdfGenerator>();
+            services.AddScoped<IPdfEngine, QuestPdfEngine>();
 
             // Registrar Unit of Work
             services.AddScoped<IUnitOfWork, UnitOfWork>();

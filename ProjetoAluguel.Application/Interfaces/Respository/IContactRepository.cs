@@ -1,4 +1,4 @@
-namespace ProjetoAluguel.Application.Interfaces
+namespace ProjetoAluguel.Application.Interfaces.Respository
 {
     public interface IContactRepository
     {

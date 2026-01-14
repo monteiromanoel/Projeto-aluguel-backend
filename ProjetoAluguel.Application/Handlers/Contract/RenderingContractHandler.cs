@@ -1,12 +1,15 @@
 ﻿using MediatR;
 using Microsoft.Extensions.Logging;
 using ProjetoAluguel.Application.Commands.Contract;
+using ProjetoAluguel.Application.Documents.RenderingDocument;
 using ProjetoAluguel.Application.DTOs.Contract;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.DocumentBuilder;
+using ProjetoAluguel.Application.Interfaces.Respository;
+using System.Text.Json;
 
 namespace ProjetoAluguel.Application.Handlers.Contract
 {
-    public class RenderingContractHandler : IRequestHandler<RenderingContractCommand, string>
+    public class RenderingContractHandler : IRequestHandler<RenderingContractCommand, RenderedDocumentResultDto>
     {
         private readonly ILogger<RenderingContractHandler> _logger;
         private readonly IContractRepository _contractRepository;
@@ -25,7 +28,7 @@ namespace ProjetoAluguel.Application.Handlers.Contract
             _builder = builder;
         }
 
-        public async Task<string> Handle(RenderingContractCommand request, CancellationToken cancellationToken)
+        public async Task<RenderedDocumentResultDto> Handle(RenderingContractCommand request, CancellationToken cancellationToken)
         {
             _logger.LogInformation("Iniciando a renderização do contrato com ID: {ContractId}", request.Id);
 
@@ -35,12 +38,11 @@ namespace ProjetoAluguel.Application.Handlers.Contract
             ContractRenderingDto contractRenderingDto =
                 new(contractToRender.Property, contractToRender.Tenant, contractToRender.Property.Landlord, contractToRender, contractToRender.TemplateVersion.Content) { };
 
-            var buidedJson = _templateRenderer.BuildDocument(contractRenderingDto);
+            var rendered = _templateRenderer.BuildDocument(contractRenderingDto);
 
             var builder = _builder.Get(request.RenderingType);
-            var document = await builder.BuildAsync(buidedJson);
 
-            return document;
+            return await builder.BuildAsync(rendered);
         }
     }
 }

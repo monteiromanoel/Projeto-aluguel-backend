@@ -1,5 +1,6 @@
 using ProjetoAluguel.Infrastructure.Configuration;
 using ProjetoAluguel.Infrastructure.Rendering;
+using QuestPDF.Infrastructure;
 
 namespace ProjetoAluguel.Controllers
 {
@@ -9,6 +10,7 @@ namespace ProjetoAluguel.Controllers
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            QuestPDF.Settings.License = LicenseType.Community;
             builder.Services.ConfigureServices(builder.Configuration);
             builder.Services.AddRendering();
             builder.Services.AddControllers();

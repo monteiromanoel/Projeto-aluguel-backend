@@ -1,7 +1,7 @@
 using ProjetoAluguel.Domain.Entities;
 using ProjetoAluguel.Domain.Enums;
 
-namespace ProjetoAluguel.Application.Interfaces
+namespace ProjetoAluguel.Application.Interfaces.Respository
 {
     public interface IUserRepository
     {

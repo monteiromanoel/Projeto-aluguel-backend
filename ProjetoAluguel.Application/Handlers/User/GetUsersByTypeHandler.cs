@@ -1,6 +1,6 @@
 using ProjetoAluguel.Application.Common;
 using ProjetoAluguel.Application.DTOs.User;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.Respository;
 using ProjetoAluguel.Application.Queries.User;
 
 namespace ProjetoAluguel.Application.Handlers.User

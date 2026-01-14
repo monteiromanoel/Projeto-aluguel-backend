@@ -1,7 +1,7 @@
 using ProjetoAluguel.Application.DTOs.Property;
 using ProjetoAluguel.Domain.Entities;
 
-namespace ProjetoAluguel.Application.Interfaces
+namespace ProjetoAluguel.Application.Interfaces.Respository
 {
     public interface IPropertyRepository
     {

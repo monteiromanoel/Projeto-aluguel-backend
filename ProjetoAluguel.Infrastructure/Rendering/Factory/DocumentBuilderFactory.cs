@@ -1,4 +1,4 @@
-﻿using ProjetoAluguel.Application.Interfaces;
+﻿using ProjetoAluguel.Application.Interfaces.DocumentBuilder;
 using ProjetoAluguel.Domain.Enums;
 
 namespace ProjetoAluguel.Infrastructure.Rendering.Factory

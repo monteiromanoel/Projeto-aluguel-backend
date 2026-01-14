@@ -1,7 +1,7 @@
 ﻿using ProjetoAluguel.Application.Commands.ContractTemplate;
 using ProjetoAluguel.Application.Commands.ContractTemplateVersion;
 using ProjetoAluguel.Application.Common;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.Respository;
 using System.Net.Http.Json;
 using System.Text.Json;
 

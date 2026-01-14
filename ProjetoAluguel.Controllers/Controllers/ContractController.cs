@@ -53,13 +53,14 @@ namespace ProjetoAluguel.Controllers.Controllers
             return Ok(contracts);
         }
 
-        [HttpPost("render-contract")]
+        [HttpPost("render")]
         public async Task<IActionResult> RenderContract(RenderingContractCommand request)
         { 
             var result = await _mediator.Send(request);
-            if (result == null)
-                return NotFound();
-            return Ok(result);
+            if (result.Binary != null)
+                return File(result.Binary, result.ContentType, result.FileName);
+
+            return Content(result.Text ?? "", result.ContentType);
         }
     }
 }

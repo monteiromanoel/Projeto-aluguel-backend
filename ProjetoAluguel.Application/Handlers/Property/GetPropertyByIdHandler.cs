@@ -1,7 +1,7 @@
 ﻿using ProjetoAluguel.Application.Common;
 using ProjetoAluguel.Application.DTOs.Address;
 using ProjetoAluguel.Application.DTOs.Property;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.Respository;
 using ProjetoAluguel.Application.Queries.Property;
 
 namespace ProjetoAluguel.Application.Handlers.Property

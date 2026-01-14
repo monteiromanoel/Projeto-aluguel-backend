@@ -1,4 +1,4 @@
-﻿using ProjetoAluguel.Application.Interfaces;
+﻿using ProjetoAluguel.Application.Interfaces.DocumentBuilder;
 using System.Globalization;
 using System.Text.RegularExpressions;
 

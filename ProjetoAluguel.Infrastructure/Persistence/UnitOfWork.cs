@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore.Storage;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.Respository;
 using ProjetoAluguel.Infrastructure.Data;
 using ProjetoAluguel.Infrastructure.Extensions;
 using ProjetoAluguel.Infrastructure.Persistence.Repositories;
