@@ -32,6 +32,17 @@ namespace ProjetoAluguel.Infrastructure.Rendering.DocumentGenerators.RawText
             sb.AppendLine(document.Title.ToUpper());
             sb.AppendLine();
 
+            sb.AppendLine(document.Header.Title);
+            sb.AppendLine();
+
+            foreach (var item in document.Header.Items)
+            {
+                sb.Append(item.Label);
+                sb.AppendLine(item.Content);
+            }
+
+            sb.AppendLine();
+
             foreach (var section in document.Sections)
             {
                 if (!string.IsNullOrWhiteSpace(section.Title))
@@ -49,13 +60,13 @@ namespace ProjetoAluguel.Infrastructure.Rendering.DocumentGenerators.RawText
 
             if (document.Footer != null)
             {
-                sb.AppendLine(document.Footer.LocationAndDate);
-                sb.AppendLine();
-
                 foreach (var s in document.Footer.Signatures)
                 {
                     sb.AppendLine(s);
                 }
+                
+                sb.AppendLine();
+                sb.AppendLine(document.Footer.LocationAndDate);
             }
 
             return Task.FromResult(sb.ToString());

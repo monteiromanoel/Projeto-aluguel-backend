@@ -1,7 +1,9 @@
-﻿namespace ProjetoAluguel.Application.Interfaces
+﻿using ProjetoAluguel.Application.Documents.RenderingDocument;
+
+namespace ProjetoAluguel.Application.Interfaces
 {
     public interface IPdfEngine
     {
-        byte[] Generate(string content);
+        byte[] Generate(RenderedDocument document);
     }
 }

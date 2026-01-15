@@ -16,15 +16,17 @@ namespace ProjetoAluguel.Infrastructure.Rendering.DocumentGenerators.Pdf
             _engine = engine;
         }
 
-        public Task<string> BuildAsync(string content)
+        public Task<RenderedDocumentResultDto> BuildAsync(RenderedDocument content)
         {
-            var bytes = _engine.Generate(content);
-            return Task.FromResult(Convert.ToBase64String(bytes));
-        }
+            var pdfBytes = _engine.Generate(content);
 
-        public Task<RenderedDocumentResultDto> BuildAsync(RenderedDocument document)
-        {
-            throw new NotImplementedException();
+            return Task.FromResult(new RenderedDocumentResultDto
+            {
+                Type = Type,
+                ContentType = "application/pdf",
+                FileName = $"contrato.pdf",
+                Binary = pdfBytes
+            });
         }
     }
 }

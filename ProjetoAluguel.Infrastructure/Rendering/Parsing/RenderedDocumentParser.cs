@@ -20,21 +20,33 @@ namespace ProjetoAluguel.Infrastructure.Rendering.Parsing
                 );
             }
 
-            // Header (vira primeira seção)
+            // Header
             if (root.TryGetProperty("header", out var header))
             {
-                var headerSection = new DocumentSection
+                var headerSection = new HeaderSection
                 {
-                    Title = header.GetProperty("title").GetString()
+                    Title = header.GetProperty("title").GetString() ?? string.Empty
                 };
 
-                if (header.TryGetProperty("landlord", out var landlord))
-                    headerSection.Paragraphs.Add(landlord.GetProperty("content").GetString()!);
+                foreach (var property in header.EnumerateObject())
+                {
+                    if (property.NameEquals("title"))
+                        continue;
 
-                if (header.TryGetProperty("tenant", out var tenant))
-                    headerSection.Paragraphs.Add(tenant.GetProperty("content").GetString()!);
+                    var item = property.Value;
 
-                rendered.Sections.Add(headerSection);
+                    if (!item.TryGetProperty("label", out var labelProp) ||
+                        !item.TryGetProperty("content", out var contentProp))
+                        continue;
+
+                    headerSection.Items.Add(new HeaderItem
+                    {
+                        Label = labelProp.GetString() ?? string.Empty,
+                        Content = contentProp.GetString() ?? string.Empty
+                    });
+                }
+
+                rendered.Header = headerSection;
             }
 
             // Body
