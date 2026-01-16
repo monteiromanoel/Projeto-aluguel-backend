@@ -1,5 +1,6 @@
 ﻿using ProjetoAluguel.Application.Documents.RenderingDocument;
 using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Domain.Enums;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 
@@ -9,6 +10,7 @@ namespace ProjetoAluguel.Infrastructure.Rendering.DocumentGenerators.Pdf
     {
         public byte[] Generate(RenderedDocument doc)
         {
+            var firstFooter = doc.Footer.Items.First();
             return Document.Create(container =>
             {
                 container.Page(page =>
@@ -33,7 +35,7 @@ namespace ProjetoAluguel.Infrastructure.Rendering.DocumentGenerators.Pdf
                         col.Item().Text(doc.Header.Title);
 
                         foreach (var headerItem in doc.Header.Items)
-                        { 
+                        {
                             col.Item().Text($"{headerItem.Label} {headerItem.Content}");
                         }
 
@@ -62,21 +64,61 @@ namespace ProjetoAluguel.Infrastructure.Rendering.DocumentGenerators.Pdf
                         // 🔹 Rodapé
                         if (doc.Footer != null)
                         {
-                            col.Item().PaddingTop(20);
+                            col.Item().PaddingTop(25);
 
-                            foreach (var sig in doc.Footer.Signatures)
+                            if (!string.IsNullOrWhiteSpace(doc.Footer.Title))
                             {
                                 col.Item()
-                                    .PaddingBottom(20)
-                                    .Text(sig);
+                                    .PaddingBottom(15)
+                                    .Text(doc.Footer.Title);
                             }
-                            col.Item()
-                                .PaddingBottom(15)
-                                .Text(doc.Footer.LocationAndDate);
+
+                            foreach (var item in doc.Footer.Items)
+                            {
+                                RenderFooterItem(col, item);
+                            }
                         }
                     });
                 });
             }).GeneratePdf();
         }
+
+        private static void RenderFooterItem(ColumnDescriptor col, FooterItem item)
+        {
+            col.Item()
+                .Height(22)
+                .Row(row =>
+                {
+                    foreach (var part in item.Parts)
+                    {
+                        switch (part)
+                        {
+                            case TextPart text:
+                                row.AutoItem()
+                                    .AlignBottom() 
+                                    .Text(text.Text)
+                                    .Bold();
+                                break;
+
+                            case UnderlinePart underline:
+                                row.ConstantItem(ResolveUnderlineWidth(underline.Size))
+                                    .AlignBottom() 
+                                    .LineHorizontal(1);
+                                break;
+                        }
+                    }
+                });
+
+            col.Item().PaddingBottom(18);
+        }
+
+        private static float ResolveUnderlineWidth(UnderlineSize size) =>
+            size switch
+            {
+                UnderlineSize.Small => 80f,
+                UnderlineSize.Medium => 140f,
+                UnderlineSize.Large => 300f,
+                _ => 140f
+            };
     }
 }

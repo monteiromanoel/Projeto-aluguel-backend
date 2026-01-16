@@ -1,10 +1,8 @@
-﻿using ProjetoAluguel.Application.Documents.Contract;
-using ProjetoAluguel.Application.Documents.RenderingDocument;
+﻿using ProjetoAluguel.Application.Documents.RenderingDocument;
 using ProjetoAluguel.Application.DTOs.Contract;
 using ProjetoAluguel.Application.Interfaces.DocumentBuilder;
 using ProjetoAluguel.Domain.Enums;
 using System.Text;
-using System.Text.Json;
 
 namespace ProjetoAluguel.Infrastructure.Rendering.DocumentGenerators.RawText
 {
@@ -60,28 +58,53 @@ namespace ProjetoAluguel.Infrastructure.Rendering.DocumentGenerators.RawText
 
             if (document.Footer != null)
             {
-                foreach (var s in document.Footer.Signatures)
-                {
-                    sb.AppendLine(s);
-                }
-                
                 sb.AppendLine();
-                sb.AppendLine(document.Footer.LocationAndDate);
+
+                if (!string.IsNullOrWhiteSpace(document.Footer.Title))
+                {
+                    sb.AppendLine(document.Footer.Title);
+                    sb.AppendLine();
+                }
+
+                foreach (var item in document.Footer.Items)
+                {
+                    sb.AppendLine(RenderFooterItemRaw(item));
+                    sb.AppendLine();
+                }
             }
 
             return Task.FromResult(sb.ToString());
         }
 
-        private static string NormalizeLineBreaks(string? text)
+        private static string RenderFooterItemRaw(FooterItem item)
         {
-            if (string.IsNullOrEmpty(text))
-                return string.Empty;
+            var sb = new StringBuilder();
 
-            return text
-                .Replace("\r\n", Environment.NewLine)
-                .Replace("\n", Environment.NewLine)
-                .Replace("\r", Environment.NewLine);
+            foreach (var part in item.Parts)
+            {
+                switch (part)
+                {
+                    case TextPart text:
+                        sb.Append(text.Text);
+                        break;
+
+                    case UnderlinePart underline:
+                        sb.Append(new string('_', ResolveUnderlineChars(underline.Size)));
+                        break;
+                }
+            }
+
+            return sb.ToString();
         }
+
+        private static int ResolveUnderlineChars(UnderlineSize size) =>
+            size switch
+            {
+                UnderlineSize.Small => 5,
+                UnderlineSize.Medium => 10,
+                UnderlineSize.Large => 30,
+                _ => 10
+            };
 
     }
 }

@@ -1,5 +1,7 @@
 ﻿using ProjetoAluguel.Application.Documents.RenderingDocument;
+using ProjetoAluguel.Domain.Enums;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace ProjetoAluguel.Infrastructure.Rendering.Parsing
 {
@@ -73,21 +75,30 @@ namespace ProjetoAluguel.Infrastructure.Rendering.Parsing
             // Footer
             if (root.TryGetProperty("footer", out var footer))
             {
-                var renderedFooter = new FooterSection
+                var footerSection = new FooterSection();
+
+                if (footer.TryGetProperty("title", out var footerTitle))
+                    footerSection.Title = NormalizeLineBreaks(footerTitle.GetString());
+
+                foreach (var prop in footer.EnumerateObject())
                 {
-                    LocationAndDate = footer.GetProperty("date").GetProperty("label").GetString()!
-                };
+                    if (prop.Name is "title")
+                        continue;
 
-                if (footer.TryGetProperty("landlord", out var l))
-                    renderedFooter.Signatures.Add(l.GetProperty("label").GetString()!);
+                    if (!prop.Value.TryGetProperty("label", out var labelProp))
+                        continue;
 
-                if (footer.TryGetProperty("tenant", out var t))
-                    renderedFooter.Signatures.Add(t.GetProperty("label").GetString()!);
+                    var labelText = labelProp.GetString();
+                    if (string.IsNullOrWhiteSpace(labelText))
+                        continue;
 
-                if (footer.TryGetProperty("witness", out var w))
-                    renderedFooter.Signatures.Add(w.GetProperty("label").GetString()!);
+                    footerSection.Items.Add(new FooterItem
+                    {
+                        Parts = ParseFooterContent(labelText)
+                    });
+                }
 
-                rendered.Footer = renderedFooter;
+                rendered.Footer = footerSection;
             }
 
             return rendered;
@@ -103,5 +114,59 @@ namespace ProjetoAluguel.Infrastructure.Rendering.Parsing
                 .Replace("\n", Environment.NewLine)
                 .Replace("\r", Environment.NewLine);
         }
+
+        private static List<FooterContentPart> ParseFooterContent(string text)
+        {
+            var parts = new List<FooterContentPart>();
+
+            if (string.IsNullOrWhiteSpace(text))
+                return parts;
+
+            var regex = new Regex(@"\{underline\.(?<size>small|medium|large)\}",
+                RegexOptions.IgnoreCase);
+
+            var lastIndex = 0;
+
+            foreach (Match match in regex.Matches(text))
+            {
+                // Texto antes do underline
+                if (match.Index > lastIndex)
+                {
+                    parts.Add(new TextPart
+                    {
+                        Text = text.Substring(lastIndex, match.Index - lastIndex)
+                    });
+                }
+
+                // Underline
+                var sizeText = match.Groups["size"].Value.ToLowerInvariant();
+
+                parts.Add(new UnderlinePart
+                {
+                    Size = sizeText switch
+                    {
+                        "small" => UnderlineSize.Small,
+                        "medium" => UnderlineSize.Medium,
+                        "large" => UnderlineSize.Large,
+                        _ => UnderlineSize.Medium
+                    }
+                });
+
+                lastIndex = match.Index + match.Length;
+            }
+
+            // Texto restante
+            if (lastIndex < text.Length)
+            {
+                parts.Add(new TextPart
+                {
+                    Text = text.Substring(lastIndex)
+                });
+            }
+
+            return parts;
+        }
+
+
     }
 }
