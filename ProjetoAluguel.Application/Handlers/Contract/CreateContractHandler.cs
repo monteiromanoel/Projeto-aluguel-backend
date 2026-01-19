@@ -32,6 +32,10 @@ namespace ProjetoAluguel.Application.Handlers.Contract
 
             var property = await _propertyRepository.GetByIdAsync(request.PropertyId) ?? throw new KeyNotFoundException("Property not found.");
 
+            var existingContract = await _contractRepository.GetByPropertyIdAsync(property.Id);
+            if (existingContract != null)
+                throw new InvalidOperationException("Property already has an active contract.");
+
             var template = await _contractTemplateRepository.GetByNameAsync(property.PropertyType.ToString().ToLowerInvariant());
             if (template is null || !template.IsActive)
                 throw new KeyNotFoundException("Contract template not available.");
