@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using ProjetoAluguel.Application.Commands.Contract;
 using ProjetoAluguel.Application.Queries.Contract;
 using ProjetoAluguel.Controllers.Controllers.Base;
+using ProjetoAluguel.Domain.Enums;
 
 namespace ProjetoAluguel.Controllers.Controllers
 {
@@ -12,11 +13,12 @@ namespace ProjetoAluguel.Controllers.Controllers
     {
         public ContractController(IMediator mediator) : base(mediator) { }
 
-        [HttpPost]
+        [HttpPost("create")]
         public async Task<IActionResult> CreateContract([FromBody] CreateContractCommand command)
         {
-            var contractId = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetContract), new { id = contractId }, contractId);
+            await _mediator.Send(command);
+
+            return Created();
         }
 
         [HttpPut("{id}/status")]
@@ -49,6 +51,16 @@ namespace ProjetoAluguel.Controllers.Controllers
             var query = new GetActiveContractsByTenantQuery { TenantId = tenantId };
             var contracts = await _mediator.Send(query);
             return Ok(contracts);
+        }
+
+        [HttpPost("render")]
+        public async Task<IActionResult> RenderContract(RenderingContractCommand request)
+        { 
+            var result = await _mediator.Send(request);
+            if (result.Binary != null)
+                return File(result.Binary, result.ContentType, result.FileName);
+
+            return Content(result.Text ?? "", result.ContentType);
         }
     }
 }

@@ -1,11 +1,11 @@
 using ProjetoAluguel.Application.Common;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.DTOs.User;
+using ProjetoAluguel.Application.Interfaces.Respository;
 using ProjetoAluguel.Application.Queries.User;
-using ProjetoAluguel.Domain.Entities;
 
 namespace ProjetoAluguel.Application.Handlers.User
 {
-    public class GetUsersByTypeHandler : IQueryHandler<GetUsersByTypeQuery, List<Domain.Entities.User>>
+    public class GetUsersByTypeHandler : IQueryHandler<GetUsersByTypeQuery, List<ResponseGetUserDTO>>
     {
         private readonly IUserRepository _userRepository;
 
@@ -14,9 +14,17 @@ namespace ProjetoAluguel.Application.Handlers.User
             _userRepository = userRepository;
         }
 
-        public async Task<List<Domain.Entities.User>> Handle(GetUsersByTypeQuery request, CancellationToken cancellationToken)
+        public async Task<List<ResponseGetUserDTO>> Handle(GetUsersByTypeQuery request, CancellationToken cancellationToken)
         {
-            return await _userRepository.GetByTypeAsync(request.UserType);
+            var user = await _userRepository.GetByTypeAsync(request.UserType);
+
+            List<ResponseGetUserDTO> userList = [];
+            foreach (var u in user)
+            {
+                userList.Add(await new ResponseGetUserDTO().FromEntity(u));
+            }
+
+            return userList;
         }
     }
 }

@@ -2,6 +2,8 @@ using FluentValidation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
+using MediatR;
+using ProjetoAluguel.Application.Behaviors;
 
 namespace ProjetoAluguel.Application.Extensions
 {
@@ -9,14 +11,16 @@ namespace ProjetoAluguel.Application.Extensions
     {
         public static IServiceCollection AddApplicationServices(this IServiceCollection services, IConfiguration configuration)
         {
+            // Registrar FluentValidation
+            services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
+
             // Registrar MediatR
             services.AddMediatR(cfg =>
             {
                 cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
+                // Registrar Behavior de validação
+                cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
             });
-
-            // Registrar FluentValidation
-            services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
             // Registrar AutoMapper (se necessário)
             // services.AddAutoMapper(Assembly.GetExecutingAssembly());

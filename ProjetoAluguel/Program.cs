@@ -13,7 +13,12 @@ namespace ProjetoAluguel
             builder.Services.ConfigureServices(builder.Configuration);
 
             // Add services to the container.
-            builder.Services.AddControllers();
+            builder.Services.AddControllers()
+                .ConfigureApiBehaviorOptions(options =>
+                {
+                    // Desabilitar validação automática do modelo para usar FluentValidation via MediatR
+                    options.SuppressModelStateInvalidFilter = true;
+                });
             
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();

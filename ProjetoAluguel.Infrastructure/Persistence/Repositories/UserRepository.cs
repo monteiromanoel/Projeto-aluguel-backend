@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.Respository;
 using ProjetoAluguel.Domain.Entities;
 using ProjetoAluguel.Domain.Enums;
 using ProjetoAluguel.Infrastructure.Data;
@@ -15,10 +15,11 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
             _context = context;
         }
 
-        public async Task<User> GetByIdAsync(Guid id)
+        public async Task<User?> GetByIdAsync(Guid id)
         {
             return await _context.Users
                 .Include(u => u.Contacts)
+                .Include(u => u.Address)
                 .FirstOrDefaultAsync(u => u.Id == id);
         }
 
@@ -26,8 +27,17 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
         {
             return await _context.Users
                 .Include(u => u.Contacts)
+                .Include(u => u.Address)
                 .Where(u => u.UserType == userType)
                 .ToListAsync();
+        }
+
+        public async Task<User> GetUserByDocumentAsync(string document)
+        {
+            return await _context.Users
+                .Include(u => u.Contacts)
+                .Include(u => u.Address)
+                .FirstOrDefaultAsync(u => u.Document == document);
         }
 
         public async Task<User> CreateAsync(User user)
@@ -37,12 +47,12 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
             return user;
         }
 
-        public async Task<User> UpdateAsync(User user)
+        public async Task<bool> UpdateAsync(User user)
         {
             user.UpdatedAt = DateTime.UtcNow;
             _context.Users.Update(user);
             await _context.SaveChangesAsync();
-            return user;
+            return true;
         }
 
         public async Task<bool> DeleteAsync(Guid id)
@@ -56,11 +66,5 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
             return true;
         }
 
-        public async Task<User> GetUserByDocumentAsync(string document)
-        {
-            return await _context.Users
-                .Include(u => u.Contacts)
-                .FirstOrDefaultAsync(u => u.Document == document);
-        }
     }
 }

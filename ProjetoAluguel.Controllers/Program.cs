@@ -1,3 +1,6 @@
+using ProjetoAluguel.Infrastructure.Configuration;
+using ProjetoAluguel.Infrastructure.Rendering;
+using QuestPDF.Infrastructure;
 
 namespace ProjetoAluguel.Controllers
 {
@@ -7,10 +10,11 @@ namespace ProjetoAluguel.Controllers
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-
+            QuestPDF.Settings.License = LicenseType.Community;
+            builder.Services.ConfigureServices(builder.Configuration);
+            builder.Services.AddRendering();
             builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+            
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
@@ -26,7 +30,6 @@ namespace ProjetoAluguel.Controllers
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
-
 
             app.MapControllers();
 

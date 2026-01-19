@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.Respository;
 using ProjetoAluguel.Infrastructure.Data;
 using ProjetoAluguel.Infrastructure.Persistence.Repositories;
 
@@ -24,6 +24,7 @@ namespace ProjetoAluguel.Infrastructure.Extensions
             services.AddScoped<IPropertyRepository, PropertyRepository>();
             services.AddScoped<IContractRepository, ContractRepository>();
             services.AddScoped<IPaymentRepository, PaymentRepository>();
+            services.AddScoped<IAddressRepository, AddressRepository>();
 
             return services;
         }

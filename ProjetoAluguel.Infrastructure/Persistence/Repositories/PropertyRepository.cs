@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.Respository;
 using ProjetoAluguel.Domain.Entities;
 using ProjetoAluguel.Infrastructure.Data;
 
@@ -17,6 +17,7 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
         public async Task<Property> GetByIdAsync(Guid id)
         {
             return await _context.Properties
+                .Include(u => u.Address)
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
 
@@ -24,6 +25,7 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
         {
             return await _context.Properties
                 .Where(p => p.LandlordId == landlordId)
+                .Include(p => p.Address)
                 .ToListAsync();
         }
 

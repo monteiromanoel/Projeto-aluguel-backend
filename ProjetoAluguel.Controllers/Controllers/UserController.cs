@@ -1,5 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using ProjetoAluguel.Application.Commands.User;
+using ProjetoAluguel.Application.DTOs.User;
 using ProjetoAluguel.Application.Queries.User;
 using ProjetoAluguel.Controllers.Controllers.Base;
 
@@ -11,11 +13,6 @@ namespace ProjetoAluguel.Controllers.Controllers
     {
         public UserController(IMediator mediator) : base(mediator) { }
 
-        [HttpGet("getAll")]
-        public async Task<IActionResult> GetAllUsers()
-        { 
-            return Ok("GetAllUsers not implemented yet");
-        }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetUserById(Guid id)
@@ -39,6 +36,25 @@ namespace ProjetoAluguel.Controllers.Controllers
                 return NotFound();
 
             return Ok(User);
+        }
+
+        [HttpPost("create")]
+        public async Task<IActionResult> CreateUser(CreateUserDTO createUserDto)
+        {
+            var command = new CreateUserCommand(createUserDto);
+            await _mediator.Send(command);
+
+            return Created();
+        }
+
+        [HttpPut("update")]
+        public async Task<IActionResult> UpdateUser (Guid id, UpdateUserDto updateUserDto)
+        {
+            var command = new UpdateUserCommand(id, updateUserDto);
+            var result = await _mediator.Send(command);
+            if (!result)
+                return NotFound();
+            return Ok($"User {id} updated.");
         }
     }
 }

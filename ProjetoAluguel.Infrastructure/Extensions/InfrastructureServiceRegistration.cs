@@ -2,10 +2,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.DocumentBuilder;
+using ProjetoAluguel.Application.Interfaces.Respository;
 using ProjetoAluguel.Infrastructure.Data;
-using ProjetoAluguel.Infrastructure.Interfaces;
 using ProjetoAluguel.Infrastructure.Persistence;
 using ProjetoAluguel.Infrastructure.Persistence.Repositories;
+using ProjetoAluguel.Infrastructure.Rendering.DocumentGenerators.Pdf;
+using ProjetoAluguel.Infrastructure.Rendering.Formatting;
+using ProjetoAluguel.Infrastructure.Rendering.Template;
 using ProjetoAluguel.Infrastructure.Services;
 
 namespace ProjetoAluguel.Infrastructure.Extensions
@@ -41,11 +45,19 @@ namespace ProjetoAluguel.Infrastructure.Extensions
             services.AddScoped<IPropertyRepository, PropertyRepository>();
             services.AddScoped<IContractRepository, ContractRepository>();
             services.AddScoped<IPaymentRepository, PaymentRepository>();
+            services.AddScoped<IAddressRepository, AddressRepository>();
+            services.AddScoped<IContactRepository, ContactRepository>();
+            services.AddScoped<IContractTemplateRepository, ContractTemplateRepository>();
+            services.AddScoped<IContractTemplateVersionRepository, ContractTemplateVersionRepository>();
 
             // Registrar Serviços de Infraestrutura
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IFileStorageService, FileStorageService>();
             services.AddScoped<ICacheService, CacheService>();
+            services.AddScoped<IDocumentFormatter, PtBrDocumentFormatter>();
+            services.AddScoped<ITemplateRenderer, ScribanTemplateRenderer>();
+            services.AddScoped<IDocumentBuilder, PdfGenerator>();
+            services.AddScoped<IPdfEngine, QuestPdfEngine>();
 
             // Registrar Unit of Work
             services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -80,6 +92,7 @@ namespace ProjetoAluguel.Infrastructure.Extensions
         IPropertyRepository Properties { get; }
         IContractRepository Contracts { get; }
         IPaymentRepository Payments { get; }
+        IAddressRepository Address { get; }
         Task<int> SaveChangesAsync();
         Task BeginTransactionAsync();
         Task CommitTransactionAsync();

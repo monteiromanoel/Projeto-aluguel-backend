@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.Respository;
 using ProjetoAluguel.Domain.Entities;
 using ProjetoAluguel.Infrastructure.Data;
 
@@ -58,6 +58,24 @@ namespace ProjetoAluguel.Infrastructure.Persistence.Repositories
             _context.Contracts.Remove(contract);
             await _context.SaveChangesAsync();
             return true;
+        }
+
+        public async Task<Contract?> GetByIdForRenderingAsync(Guid id)
+        {
+            return await _context.Contracts
+                .Include(c => c.Tenant)
+                    .ThenInclude(t => t.Address)
+
+                .Include(c => c.Property)
+                    .ThenInclude(p => p.Address)
+
+                .Include(c => c.Property)
+                    .ThenInclude(p => p.Landlord)
+                        .ThenInclude(l => l.Address)
+
+                .Include(c => c.TemplateVersion)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(c => c.Id == id);
         }
     }
 }

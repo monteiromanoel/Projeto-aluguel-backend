@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore.Storage;
-using ProjetoAluguel.Application.Interfaces;
+using ProjetoAluguel.Application.Interfaces.Respository;
 using ProjetoAluguel.Infrastructure.Data;
 using ProjetoAluguel.Infrastructure.Extensions;
 using ProjetoAluguel.Infrastructure.Persistence.Repositories;
@@ -18,12 +18,14 @@ namespace ProjetoAluguel.Infrastructure.Persistence
             Properties = new PropertyRepository(_context);
             Contracts = new ContractRepository(_context);
             Payments = new PaymentRepository(_context);
+            Address = new AddressRepository(_context);
         }
 
         public IUserRepository Users { get; }
         public IPropertyRepository Properties { get; }
         public IContractRepository Contracts { get; }
         public IPaymentRepository Payments { get; }
+        public IAddressRepository Address { get; }
 
         public async Task<int> SaveChangesAsync()
         {

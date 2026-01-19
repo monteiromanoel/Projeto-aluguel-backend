@@ -1,0 +1,20 @@
+using ProjetoAluguel.Domain.Enums;
+
+namespace ProjetoAluguel.Domain.Entities
+{
+    public class Contact
+    {
+        public Guid Id { get; set; }
+        public Guid UserId { get; set; }
+        public ContactTypeEnum ContactType { get; set; }
+        public string ContactValue { get; set; }
+        public bool IsPrimary { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
+
+        public Contact()
+        {
+        }
+    }
+}
+
