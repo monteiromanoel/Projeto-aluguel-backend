@@ -24,7 +24,8 @@ O **ProjetoAluguel** é uma solução robusta e escalável para gerenciar alugu�
 
 - 👥 **Gestão de Usuários** - Proprietários e inquilinos
 - 🏢 **Gestão de Imóveis** - Cadastro e controle de propriedades
-- 📝 **Gestão de Contratos** - Contratos de aluguel com versionamento
+- 📝 **Gestão de Contratos** - Contratos de aluguel com versionamento e templates
+- 📄 **Renderização de Documentos** - Geração de contratos em HTML, PDF e texto
 - 💰 **Gestão de Pagamentos** - Controle de pagamentos e inadimplência
 
 ### Características Principais
@@ -37,6 +38,7 @@ O **ProjetoAluguel** é uma solução robusta e escalável para gerenciar alugu�
 - ✅ **Dependency Injection** - Injeção de dependência nativa do .NET
 - ✅ **API RESTful** - Endpoints bem estruturados
 - ✅ **Swagger/OpenAPI** - Documentação automática da API
+- ✅ **Renderização de Documentos** - Geração de contratos em múltiplos formatos (HTML, PDF, Texto)
 
 ## 🏗️ Arquitetura
 
@@ -116,6 +118,7 @@ O projeto segue os princípios de **Clean Architecture** e **CQRS**, organizado 
 - **MediatR** - Implementação de CQRS
 - **FluentValidation** - Validação de dados
 - **Swashbuckle** - Documentação Swagger/OpenAPI
+- **QuestPDF** - Geração de documentos PDF
 
 ### Arquitetura e Padrões
 - **Clean Architecture**
@@ -134,28 +137,67 @@ ProjetoAluguel/
 │   │   ├── User.cs
 │   │   ├── Property.cs
 │   │   ├── Contract.cs
-│   │   └── Payment.cs
-│   ├── ValueObjects/                      # Objetos de valor
+│   │   ├── ContractTemplate.cs
+│   │   ├── ContractTemplateVersion.cs
+│   │   ├── Payment.cs
 │   │   ├── Address.cs
 │   │   └── Contact.cs
 │   ├── Enums/                             # Enumerações
 │   │   ├── UserTypeEnum.cs
-│   │   └── ContactTypeEnum.cs
+│   │   ├── ContactTypeEnum.cs
+│   │   ├── PropertyTypeEnum.cs
+│   │   ├── RenderingTypeEnum.cs
+│   │   └── UnderlineSize.cs
+│   ├── Events/                            # Domain Events
+│   ├── Exceptions/                        # Exceções de domínio
+│   ├── Services/                          # Serviços de domínio
 │   └── README.md                          # Documentação da camada
 │
 ├── 📁 ProjetoAluguel.Application/         # Camada de Aplicação
 │   ├── Commands/                          # Comandos (escrita)
 │   │   ├── User/
+│   │   │   ├── CreateUserCommand.cs
+│   │   │   └── UpdateUserCommand.cs
 │   │   ├── Property/
-│   │   └── Contract/
+│   │   │   └── CreatePropertyCommand.cs
+│   │   ├── Contract/
+│   │   │   ├── CreateContractCommand.cs
+│   │   │   ├── UpdateContractStatusCommand.cs
+│   │   │   └── RenderingContractCommand.cs
+│   │   ├── ContractTemplate/
+│   │   │   └── CreateContractTemplateCommand.cs
+│   │   └── ContractTemplateVersion/
+│   │       ├── CreateContractTemplateVersionCommand.cs
+│   │       └── CreateNewContractVersionCommand.cs
 │   ├── Queries/                           # Consultas (leitura)
 │   │   ├── User/
+│   │   │   ├── GetUserByIdQuery.cs
+│   │   │   ├── GetUserByDocumentQuery.cs
+│   │   │   └── GetUsersByTypeQuery.cs
 │   │   ├── Property/
+│   │   │   ├── GetPropertyByIdQuery.cs
+│   │   │   ├── GetPropertiesByLandlordQuery.cs
+│   │   │   └── GetPropertyByContractQuery.cs
 │   │   └── Contract/
+│   │       ├── GetContractByIdQuery.cs
+│   │       ├── GetActiveContractsByTenantQuery.cs
+│   │       └── RenderingContractQuery.cs
 │   ├── Handlers/                          # Manipuladores CQRS
 │   ├── Validators/                        # Validadores FluentValidation
+│   ├── DTOs/                              # Data Transfer Objects
+│   │   ├── User/
+│   │   ├── Property/
+│   │   ├── Contract/
+│   │   ├── ContractTemplateVersion/
+│   │   ├── Address/
+│   │   └── Contact/
+│   ├── Documents/                         # Estruturas de documentos
+│   │   ├── Contract/
+│   │   └── RenderingDocument/
+│   ├── Behaviors/                         # Pipeline behaviors do MediatR
 │   ├── Interfaces/                        # Interfaces de repositórios
 │   ├── Common/                            # Interfaces base (ICommand, IQuery)
+│   ├── Extensions/                        # Extensions para DI
 │   └── README.md                          # Documentação da camada
 │
 ├── 📁 ProjetoAluguel.Infrastructure/      # Camada de Infraestrutura
@@ -163,7 +205,18 @@ ProjetoAluguel/
 │   │   └── ApplicationDbContext.cs
 │   ├── Persistence/                       # Implementações de repositórios
 │   │   ├── Repositories/
+│   │   ├── Configuration/
 │   │   └── UnitOfWork.cs
+│   ├── Rendering/                         # Módulo de renderização
+│   │   ├── DocumentGenerators/
+│   │   │   ├── Html/
+│   │   │   ├── Pdf/
+│   │   │   └── RawText/
+│   │   ├── Factory/
+│   │   ├── Formatting/
+│   │   ├── Parsing/
+│   │   ├── Template/
+│   │   └── RenderingModule.cs
 │   ├── Services/                          # Serviços de infraestrutura
 │   │   ├── EmailService.cs
 │   │   ├── CacheService.cs
@@ -171,21 +224,33 @@ ProjetoAluguel/
 │   ├── Middleware/                        # Middleware customizado
 │   │   ├── ExceptionHandlingMiddleware.cs
 │   │   └── RequestLoggingMiddleware.cs
+│   ├── Configuration/                     # Configuração centralizada
+│   │   └── ServiceConfigurationBuilder.cs
 │   ├── Extensions/                        # Extensions para DI
-│   │   └── InfrastructureServiceRegistration.cs
-│   └── README.md                          # Documentação da camada
+│   │   ├── InfrastructureServiceRegistration.cs
+│   │   ├── ServiceCollectionExtensions.cs
+│   │   └── ServiceRegistrationExtensions.cs
+│   ├── Migrations/                        # Migrations do EF Core
+│   ├── Storage/                           # Armazenamento de arquivos
+│   ├── Messaging/                         # Mensageria (futuro)
+│   ├── Notifications/                     # Notificações (futuro)
+│   ├── README.md                          # Documentação da camada
+│   └── README-DI.md                       # Documentação de DI
 │
 ├── 📁 ProjetoAluguel.Controllers/         # Camada de API
 │   ├── Controllers/                       # Controllers da API
 │   │   ├── Base/
+│   │   │   └── BaseController.cs
 │   │   ├── UserController.cs
 │   │   ├── PropertyController.cs
-│   │   └── ContractController.cs
-│   ├── DTOs/                              # Data Transfer Objects
+│   │   ├── ContractController.cs
+│   │   └── ContractTemplateController.cs
 │   ├── Program.cs                         # Configuração da aplicação
+│   ├── appsettings.json                   # Configurações da aplicação
 │   └── README.md                          # Documentação da camada
 │
 ├── 📄 README.md                           # Este arquivo
+├── 📄 ARCHITECTURE-DECISIONS.md           # Decisões arquiteturais
 ├── 📄 .gitignore
 └── 📄 ProjetoAluguel.sln                  # Solution
 ```
@@ -282,23 +347,19 @@ export Email__SmtpPassword="sua_senha"
 
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
-| GET | `/api/user/getAll` | Lista todos os usuários |
 | GET | `/api/user/{id}` | Busca usuário por ID |
 | GET | `/api/user/document/{document}` | Busca usuário por documento |
-| POST | `/api/user` | Cria novo usuário |
-| PUT | `/api/user/{id}` | Atualiza usuário |
-| DELETE | `/api/user/{id}` | Remove usuário |
+| POST | `/api/user/create` | Cria novo usuário |
+| PUT | `/api/user/update` | Atualiza usuário (requer ID no body) |
 
-### Imóveis (`/api/propriety`)
+### Imóveis (`/api/property`)
 
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
-| GET | `/api/propriety/{id}` | Busca imóvel por ID |
-| GET | `/api/propriety/landlord/{landlordId}` | Lista imóveis por proprietário |
-| GET | `/api/propriety/contract/{contractId}` | Busca imóvel por contrato |
-| POST | `/api/propriety` | Cadastra novo imóvel |
-| PUT | `/api/propriety/{id}` | Atualiza imóvel |
-| DELETE | `/api/propriety/{id}` | Remove imóvel |
+| GET | `/api/property/{id}` | Busca imóvel por ID |
+| GET | `/api/property/landlord/{landlordId}` | Lista imóveis por proprietário |
+| GET | `/api/property/contract/{contractId}` | Busca imóvel por contrato |
+| POST | `/api/property/create` | Cadastra novo imóvel |
 
 ### Contratos (`/api/contract`)
 
@@ -306,18 +367,39 @@ export Email__SmtpPassword="sua_senha"
 |--------|----------|-----------|
 | GET | `/api/contract/{id}` | Busca contrato por ID |
 | GET | `/api/contract/tenant/{tenantId}/active` | Lista contratos ativos por inquilino |
-| POST | `/api/contract` | Cria novo contrato |
+| POST | `/api/contract/create` | Cria novo contrato |
 | PUT | `/api/contract/{id}/status` | Atualiza status do contrato |
-| DELETE | `/api/contract/{id}` | Cancela contrato |
+| POST | `/api/contract/render` | Renderiza contrato em diferentes formatos (HTML, PDF, Texto) |
+
+### Templates de Contrato (`/api/contracttemplate`)
+
+| Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| POST | `/api/contracttemplate/create-template` | Cria novo template de contrato |
+| POST | `/api/contracttemplate/create-template-version` | Cria nova versão do template |
+| POST | `/api/contracttemplate/create-new-version` | Cria nova versão baseada em contrato existente |
 
 ### Exemplo de Request
 
-**POST /api/user**
+**POST /api/user/create**
 ```json
 {
   "name": "João Silva",
   "document": "12345678901",
-  "userType": 1
+  "userType": 1,
+  "address": {
+    "street": "Rua Exemplo",
+    "number": "123",
+    "city": "São Paulo",
+    "state": "SP",
+    "zipCode": "01234-567"
+  },
+  "contacts": [
+    {
+      "type": 1,
+      "value": "joao@example.com"
+    }
+  ]
 }
 ```
 
@@ -329,10 +411,30 @@ export Email__SmtpPassword="sua_senha"
   "document": "12345678901",
   "userType": 1,
   "contacts": [],
+  "address": {
+    "street": "Rua Exemplo",
+    "number": "123",
+    "city": "São Paulo",
+    "state": "SP",
+    "zipCode": "01234-567"
+  },
   "createdAt": "2025-01-01T10:00:00Z",
   "updatedAt": "2025-01-01T10:00:00Z"
 }
 ```
+
+**POST /api/contract/render**
+```json
+{
+  "contractId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "renderingType": 1
+}
+```
+
+**Response (200 OK)**
+- Para PDF: Retorna arquivo binário com `Content-Type: application/pdf`
+- Para HTML: Retorna texto HTML com `Content-Type: text/html`
+- Para Texto: Retorna texto formatado com `Content-Type: text/plain`
 
 ## 🎯 Padrões e Práticas
 
@@ -389,11 +491,37 @@ catch
 
 ### Dependency Injection
 
-A injeção de dependência é configurada de forma centralizada:
+A injeção de dependência é configurada de forma centralizada através do `ServiceConfigurationBuilder`:
 
 ```csharp
 // Program.cs
 builder.Services.ConfigureServices(builder.Configuration);
+builder.Services.AddRendering(); // Módulo de renderização
+```
+
+A configuração é feita em camadas:
+- **Application Layer** - Configura MediatR, FluentValidation e serviços da aplicação
+- **Infrastructure Layer** - Configura EF Core, repositórios, serviços de infraestrutura e middleware
+- **Rendering Module** - Configura geradores de documentos (HTML, PDF, Texto)
+
+Veja mais detalhes em [Infrastructure/README-DI.md](ProjetoAluguel.Infrastructure/README-DI.md).
+
+### Renderização de Documentos
+
+O sistema possui um módulo completo de renderização de contratos que suporta múltiplos formatos:
+
+- **HTML** - Para visualização web
+- **PDF** - Para impressão e arquivamento (usando QuestPDF)
+- **Texto** - Para formatação simples
+
+```csharp
+// Exemplo de uso
+var command = new RenderingContractCommand 
+{
+    ContractId = contractId,
+    RenderingType = RenderingTypeEnum.PDF
+};
+var result = await _mediator.Send(command);
 ```
 
 ## 📚 Documentação das Camadas
@@ -404,6 +532,7 @@ Cada camada possui sua própria documentação detalhada:
 - [📗 Application Layer](ProjetoAluguel.Application/README.md) - Commands, Queries e Handlers
 - [📙 Infrastructure Layer](ProjetoAluguel.Infrastructure/README.md) - Persistência e serviços externos
 - [📕 API Layer](ProjetoAluguel.Controllers/README.md) - Controllers e configuração da API
+- [🏗️ Decisões Arquiteturais](ARCHITECTURE-DECISIONS.md) - Documentação das decisões arquiteturais do projeto
 
 ## 🧪 Testes
 
@@ -429,6 +558,8 @@ dotnet test /p:CollectCoverage=true
 - ✅ Queries otimizadas com EF Core
 - ✅ Compressão de resposta
 - ✅ Async/Await em todas as operações I/O
+- ✅ Renderização assíncrona de documentos
+- ✅ Lazy loading configurado no EF Core
 
 ## 🤝 Contribuindo
 

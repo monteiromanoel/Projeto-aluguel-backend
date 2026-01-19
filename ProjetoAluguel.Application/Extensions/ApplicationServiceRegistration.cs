@@ -22,9 +22,6 @@ namespace ProjetoAluguel.Application.Extensions
                 cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
             });
 
-            // Registrar AutoMapper (se necessário)
-            // services.AddAutoMapper(Assembly.GetExecutingAssembly());
-
             // Registrar serviços específicos da aplicação
             services.AddScoped<IApplicationService, ApplicationService>();
 
