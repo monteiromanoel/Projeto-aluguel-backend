@@ -16,7 +16,7 @@ namespace ProjetoAluguel
             builder.Services.AddControllers()
                 .ConfigureApiBehaviorOptions(options =>
                 {
-                    // Desabilitar validação automática do modelo para usar FluentValidation via MediatR
+                    // Desabilitar validação automática do modelo para usar FluentValidation via LiteBus
                     options.SuppressModelStateInvalidFilter = true;
                 });
             

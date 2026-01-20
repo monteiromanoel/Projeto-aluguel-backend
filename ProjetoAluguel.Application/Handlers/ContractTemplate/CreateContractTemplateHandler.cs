@@ -13,13 +13,13 @@ namespace ProjetoAluguel.Application.Handlers.ContractTemplate
             _contractTemplateRepository = contractTemplateRepository;
         }
 
-        public async Task<bool> Handle(CreateContractTemplateCommand request, CancellationToken cancellationToken)
+        public async Task<bool> HandleAsync(CreateContractTemplateCommand command, CancellationToken cancellationToken = default)
         {
             var contractTemplate = new Domain.Entities.ContractTemplate
             {
                 Id = Guid.NewGuid(),
-                Name = request.Name,
-                IsActive = request.IsActive,
+                Name = command.Name,
+                IsActive = command.IsActive,
             };
             var createdContractTemplate = await _contractTemplateRepository.AddAsync(contractTemplate, cancellationToken);
             return createdContractTemplate;

@@ -14,9 +14,9 @@ namespace ProjetoAluguel.Application.Handlers.User
             _userRepository = userRepository;
         }
 
-        public async Task<List<ResponseGetUserDTO>> Handle(GetUsersByTypeQuery request, CancellationToken cancellationToken)
+        public async Task<List<ResponseGetUserDTO>> HandleAsync(GetUsersByTypeQuery query, CancellationToken cancellationToken = default)
         {
-            var user = await _userRepository.GetByTypeAsync(request.UserType);
+            var user = await _userRepository.GetByTypeAsync(query.UserType);
 
             List<ResponseGetUserDTO> userList = [];
             foreach (var u in user)

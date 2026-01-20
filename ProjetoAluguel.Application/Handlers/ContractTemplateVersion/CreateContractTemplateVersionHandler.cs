@@ -15,16 +15,16 @@ namespace ProjetoAluguel.Application.Handlers.ContractTemplateVersion
             _contractTemplateVersionRepository = contractTemplateVersionRepository;
         }
 
-        public async Task<bool> Handle(CreateContractTemplateVersionCommand request, CancellationToken cancellationToken)
+        public async Task<bool> HandleAsync(CreateContractTemplateVersionCommand command, CancellationToken cancellationToken = default)
         {
             var contractTemplateVersion = new Domain.Entities.ContractTemplateVersion
             {
                 Id = Guid.NewGuid(),
-                ContractTemplateId = request.ContractTemplateId,
-                Version = request.Version,
-                Content = JsonSerializer.Serialize(request.Content),
-                IsCurrent = request.IsCurrent,
-                IsActive = request.IsActive,
+                ContractTemplateId = command.ContractTemplateId,
+                Version = command.Version,
+                Content = JsonSerializer.Serialize(command.Content),
+                IsCurrent = command.IsCurrent,
+                IsActive = command.IsActive,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };

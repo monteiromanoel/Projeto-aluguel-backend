@@ -1,8 +1,8 @@
-﻿using MediatR;
+﻿using ProjetoAluguel.Application.Common;
 
 namespace ProjetoAluguel.Application.Commands.ContractTemplate
 {
-    public class CreateContractTemplateCommand : IRequest<bool>
+    public class CreateContractTemplateCommand : ICommand<bool>
     {
         public string Name { get; set; }
         public bool IsActive { get; set; }

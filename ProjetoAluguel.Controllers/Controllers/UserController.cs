@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using LiteBus.Commands.Abstractions;
+using LiteBus.Queries.Abstractions;
 using Microsoft.AspNetCore.Mvc;
 using ProjetoAluguel.Application.Commands.User;
 using ProjetoAluguel.Application.DTOs.User;
@@ -11,14 +12,14 @@ namespace ProjetoAluguel.Controllers.Controllers
     [Route("api/[controller]")]
     public class UserController : BaseController
     {
-        public UserController(IMediator mediator) : base(mediator) { }
+        public UserController(ICommandMediator commandMediator, IQueryMediator queryMediator) : base(commandMediator, queryMediator) { }
 
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetUserById(Guid id)
         {
             var query = new GetUserByIdQuery { Id = id };
-            var User = await _mediator.Send(query);
+            var User = await _queryMediator.QueryAsync<ResponseGetUserDTO>(query);
 
             if (User == null)
                 return NotFound();
@@ -30,7 +31,7 @@ namespace ProjetoAluguel.Controllers.Controllers
         public async Task<IActionResult> GetUserByDocument(string document)
         { 
             var query = new GetUserByDocumentQuery { Document = document };
-            var User = await _mediator.Send(query);
+            var User = await _queryMediator.QueryAsync<ResponseGetUserDTO>(query);
 
             if (User == null)
                 return NotFound();
@@ -42,7 +43,7 @@ namespace ProjetoAluguel.Controllers.Controllers
         public async Task<IActionResult> CreateUser(CreateUserDTO createUserDto)
         {
             var command = new CreateUserCommand(createUserDto);
-            await _mediator.Send(command);
+            await _commandMediator.SendAsync(command);
 
             return Created();
         }
@@ -51,7 +52,7 @@ namespace ProjetoAluguel.Controllers.Controllers
         public async Task<IActionResult> UpdateUser (Guid id, UpdateUserDto updateUserDto)
         {
             var command = new UpdateUserCommand(id, updateUserDto);
-            var result = await _mediator.Send(command);
+            var result = await _commandMediator.SendAsync<bool>(command);
             if (!result)
                 return NotFound();
             return Ok($"User {id} updated.");

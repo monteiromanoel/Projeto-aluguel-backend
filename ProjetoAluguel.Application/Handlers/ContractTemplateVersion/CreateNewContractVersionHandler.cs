@@ -17,10 +17,10 @@ namespace ProjetoAluguel.Application.Handlers.ContractTemplateVersion
             _contractTemplateRepository = contractTemplateRepository;
         }
 
-        public async Task<bool> Handle(CreateNewContractVersionCommand request, CancellationToken cancellationToken)
+        public async Task<bool> HandleAsync(CreateNewContractVersionCommand command, CancellationToken cancellationToken = default)
         {
-            var contractTemplateVersion = await _versionRepository.GetByIdAsync(request.Id) 
-                ?? throw new Exception($"Versão de contrato {request.Id} não encontrado");
+            var contractTemplateVersion = await _versionRepository.GetByIdAsync(command.Id) 
+                ?? throw new Exception($"Versão de contrato {command.Id} não encontrado");
 
             _ = await _contractTemplateRepository.GetByIdAsync(contractTemplateVersion.ContractTemplateId) 
                 ?? throw new Exception($"Template de contrato {contractTemplateVersion.ContractTemplateId} não encontrado");
@@ -33,7 +33,7 @@ namespace ProjetoAluguel.Application.Handlers.ContractTemplateVersion
             {
                 Id = Guid.NewGuid(),
                 ContractTemplateId = contractTemplateVersion.ContractTemplateId,
-                Content = request.dto.Content,
+                Content = command.dto.Content,
                 Version = nextVersion,
                 IsCurrent = true,
                 CreatedAt = DateTime.UtcNow

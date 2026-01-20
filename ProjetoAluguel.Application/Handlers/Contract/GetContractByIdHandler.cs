@@ -13,9 +13,9 @@ namespace ProjetoAluguel.Application.Handlers.Contract
             _contractRepository = contractRepository;
         }
 
-        public async Task<Domain.Entities.Contract> Handle(GetContractByIdQuery request, CancellationToken cancellationToken)
+        public async Task<Domain.Entities.Contract> HandleAsync(GetContractByIdQuery query, CancellationToken cancellationToken = default)
         {
-            return await _contractRepository.GetByIdAsync(request.Id);
+            return await _contractRepository.GetByIdAsync(query.Id);
         }
     }
 }

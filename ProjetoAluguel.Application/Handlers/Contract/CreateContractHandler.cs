@@ -1,10 +1,10 @@
-﻿using MediatR;
-using ProjetoAluguel.Application.Commands.Contract;
+﻿using ProjetoAluguel.Application.Commands.Contract;
+using ProjetoAluguel.Application.Common;
 using ProjetoAluguel.Application.Interfaces.Respository;
 
 namespace ProjetoAluguel.Application.Handlers.Contract
 {
-    public class CreateContractHandler : IRequestHandler<CreateContractCommand, Guid>
+    public class CreateContractHandler : ICommandHandler<CreateContractCommand, Guid>
     {
         private readonly IContractRepository _contractRepository;
         private readonly IUserRepository _userRepository;
@@ -26,11 +26,11 @@ namespace ProjetoAluguel.Application.Handlers.Contract
             _contractTemplateVersionRepository = contractTemplateVersionRepository;
         }
 
-        public async Task<Guid> Handle(CreateContractCommand request, CancellationToken cancellationToken)
+        public async Task<Guid> HandleAsync(CreateContractCommand command, CancellationToken cancellationToken = default)
         {
-            var user = await _userRepository.GetByIdAsync(request.TenantId) ?? throw new KeyNotFoundException("Tenant not found.");
+            var user = await _userRepository.GetByIdAsync(command.TenantId) ?? throw new KeyNotFoundException("Tenant not found.");
 
-            var property = await _propertyRepository.GetByIdAsync(request.PropertyId) ?? throw new KeyNotFoundException("Property not found.");
+            var property = await _propertyRepository.GetByIdAsync(command.PropertyId) ?? throw new KeyNotFoundException("Property not found.");
 
             var existingContract = await _contractRepository.GetByPropertyIdAsync(property.Id);
             if (existingContract != null)
@@ -40,17 +40,17 @@ namespace ProjetoAluguel.Application.Handlers.Contract
             if (template is null || !template.IsActive)
                 throw new KeyNotFoundException("Contract template not available.");
 
-            var templateVersion = await _contractTemplateVersionRepository.GetByTemplateAndVersionAsync(template.Id, request.ContractTemplateVersion)
+            var templateVersion = await _contractTemplateVersionRepository.GetByTemplateAndVersionAsync(template.Id, command.ContractTemplateVersion)
                 ?? throw new KeyNotFoundException("Contract template version not found.");
 
             var contract = new Domain.Entities.Contract(
-                request.PropertyId,
-                request.TenantId,
-                request.StartDate,
-                request.ContractTime,
-                request.MonthlyRent,
-                request.DepositAmount,
-                request.PaymentDueDay,
+                command.PropertyId,
+                command.TenantId,
+                command.StartDate,
+                command.ContractTime,
+                command.MonthlyRent,
+                command.DepositAmount,
+                command.PaymentDueDay,
                 templateVersion.Id
             );
 

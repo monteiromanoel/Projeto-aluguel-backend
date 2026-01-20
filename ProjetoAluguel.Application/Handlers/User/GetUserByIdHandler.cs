@@ -17,9 +17,9 @@ namespace ProjetoAluguel.Application.Handlers.User
 
         }
 
-        public async Task<ResponseGetUserDTO> Handle(GetUserByIdQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseGetUserDTO> HandleAsync(GetUserByIdQuery query, CancellationToken cancellationToken = default)
         {
-            var user = await _userRepository.GetByIdAsync(request.Id);
+            var user = await _userRepository.GetByIdAsync(query.Id);
 
             ResponseGetUserDTO userDTO = new();
             userDTO = await userDTO.FromEntity(user!);

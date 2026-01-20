@@ -1,8 +1,8 @@
-using MediatR;
+using ProjetoAluguel.Application.Common;
 
 namespace ProjetoAluguel.Application.Commands.Contract
 {
-    public class CreateContractCommand : IRequest<Guid>
+    public class CreateContractCommand : ICommand<Guid>
     {
         public Guid PropertyId { get; set; }
         public Guid TenantId { get; set; }

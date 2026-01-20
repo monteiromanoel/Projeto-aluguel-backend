@@ -1,10 +1,10 @@
-﻿using MediatR;
+﻿using ProjetoAluguel.Application.Common;
 using ProjetoAluguel.Application.DTOs.ContractTemplateVersion;
 using System.Text.Json;
 
 namespace ProjetoAluguel.Application.Commands.ContractTemplateVersion
 {
-    public class CreateContractTemplateVersionCommand : IRequest<bool>
+    public class CreateContractTemplateVersionCommand : ICommand<bool>
     {
         public Guid ContractTemplateId { get; set; }
         public int Version { get; set; }

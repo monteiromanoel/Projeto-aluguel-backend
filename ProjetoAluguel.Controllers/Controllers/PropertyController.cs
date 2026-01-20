@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using LiteBus.Commands.Abstractions;
+using LiteBus.Queries.Abstractions;
 using Microsoft.AspNetCore.Mvc;
 using ProjetoAluguel.Application.Commands.Property;
 using ProjetoAluguel.Application.DTOs.Property;
@@ -11,12 +12,12 @@ namespace ProjetoAluguel.Controllers.Controllers
     [Route("api/[controller]")]
     public class PropertyController : BaseController
     {
-        public PropertyController(IMediator mediator) : base(mediator) { }
+        public PropertyController(ICommandMediator commandMediator, IQueryMediator queryMediator) : base(commandMediator, queryMediator) { }
 
         [HttpPost("create")]
         public async Task<IActionResult> CreateProperty([FromBody] CreatePropertyCommand command)
         { 
-            await _mediator.Send(command);
+            await _commandMediator.SendAsync(command);
             return Created();
         }
 
@@ -25,7 +26,7 @@ namespace ProjetoAluguel.Controllers.Controllers
         public async Task<IActionResult> GetProperty(Guid id)
         {
             var query = new GetPropertyByIdQuery { Id = id };
-            var Property = await _mediator.Send(query);
+            var Property = await _queryMediator.QueryAsync<ResponseGetPropertyDto>(query);
 
             if (Property == null)
                 return NotFound();
@@ -37,7 +38,7 @@ namespace ProjetoAluguel.Controllers.Controllers
         public async Task<IActionResult> GetPropertiesByLandlord(Guid landlordId)
         {
             var query = new GetPropertiesByLandlordQuery { LandlordId = landlordId };
-            var properties = await _mediator.Send(query);
+            var properties = await _queryMediator.QueryAsync<List<ResponseGetPropertyDto>>(query);
             return Ok(properties);
         }
 
@@ -46,7 +47,7 @@ namespace ProjetoAluguel.Controllers.Controllers
         public async Task<IActionResult> GetPropertyByContract(Guid contractId)
         {
             var query = new GetPropertyByContractQuery { ContractId = contractId };
-            var property = await _mediator.Send(query);
+            var property = await _queryMediator.QueryAsync<List<Domain.Entities.Property>>(query);
 
             if (property == null)
                 return NotFound();

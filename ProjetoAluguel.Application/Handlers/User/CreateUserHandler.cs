@@ -1,4 +1,3 @@
-using MediatR;
 using ProjetoAluguel.Application.Commands.User;
 using ProjetoAluguel.Application.Common;
 using ProjetoAluguel.Application.DTOs.Address;
@@ -24,33 +23,33 @@ namespace ProjetoAluguel.Application.Handlers.User
             _contactRepository = contactRepository;
         }
 
-        public async Task<Guid> Handle(CreateUserCommand request, CancellationToken cancellationToken)
+        public async Task<Guid> HandleAsync(CreateUserCommand command, CancellationToken cancellationToken = default)
         {
             var user = new Domain.Entities.User
             {
                 Id = Guid.NewGuid(),
-                Name = request.CreateUserDTO.Name,
-                Document = request.CreateUserDTO.Document,
-                UserType = request.CreateUserDTO.UserType,
+                Name = command.CreateUserDTO.Name,
+                Document = command.CreateUserDTO.Document,
+                UserType = command.CreateUserDTO.UserType,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };
 
-            if (!string.IsNullOrEmpty(request.CreateUserDTO.IdRegistryDocument))
+            if (!string.IsNullOrEmpty(command.CreateUserDTO.IdRegistryDocument))
             { 
-                user.IdRegistryDocument = request.CreateUserDTO.IdRegistryDocument;
+                user.IdRegistryDocument = command.CreateUserDTO.IdRegistryDocument;
             }
 
             var createdUser = await _userRepository.CreateAsync(user);
 
-            if (request.CreateUserDTO.Contacts != null && request.CreateUserDTO.Contacts.Length > 0)
+            if (command.CreateUserDTO.Contacts != null && command.CreateUserDTO.Contacts.Length > 0)
             {
-                await CreateContactsUser(createdUser.Id, request.CreateUserDTO.Contacts);
+                await CreateContactsUser(createdUser.Id, command.CreateUserDTO.Contacts);
             }
 
-            if (user.UserType == Domain.Enums.UserTypeEnum.Landlord && request.CreateUserDTO.LandlordAddress != null)
+            if (user.UserType == Domain.Enums.UserTypeEnum.Landlord && command.CreateUserDTO.LandlordAddress != null)
             {
-                Guid createdAddressId = await CreateAddressUser(request.CreateUserDTO.LandlordAddress, cancellationToken);
+                Guid createdAddressId = await CreateAddressUser(command.CreateUserDTO.LandlordAddress, cancellationToken);
 
                 user.AddressId = createdAddressId;
                 await _userRepository.UpdateAsync(user);

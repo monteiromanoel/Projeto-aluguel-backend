@@ -16,26 +16,26 @@ namespace ProjetoAluguel.Application.Handlers.Property
             _addressRepository = addressRepository;
         }
 
-        public async Task<Guid> Handle(CreatePropertyCommand request, CancellationToken cancellationToken)
+        public async Task<Guid> HandleAsync(CreatePropertyCommand command, CancellationToken cancellationToken = default)
         {
             var property = new Domain.Entities.Property(
-                request.CreatePropertyDto.LandlordId,
-                request.CreatePropertyDto.PropertyType,
-                request.CreatePropertyDto.CondoFee,
-                request.CreatePropertyDto.PropertyTax,
-                request.CreatePropertyDto.Description,
-                request.CreatePropertyDto.ImagesUrl);
+                command.CreatePropertyDto.LandlordId,
+                command.CreatePropertyDto.PropertyType,
+                command.CreatePropertyDto.CondoFee,
+                command.CreatePropertyDto.PropertyTax,
+                command.CreatePropertyDto.Description,
+                command.CreatePropertyDto.ImagesUrl);
 
             Address address = new()
             {
                 Id = Guid.NewGuid(),
-                Street = request.CreatePropertyDto.Address.Street,
-                Number = request.CreatePropertyDto.Address.Number,
-                District = request.CreatePropertyDto.Address.District,
-                City = request.CreatePropertyDto.Address.City,
-                State = request.CreatePropertyDto.Address.State,
-                ZipCode = request.CreatePropertyDto.Address.ZipCode,
-                Complement = request.CreatePropertyDto.Address.Complement,
+                Street = command.CreatePropertyDto.Address.Street,
+                Number = command.CreatePropertyDto.Address.Number,
+                District = command.CreatePropertyDto.Address.District,
+                City = command.CreatePropertyDto.Address.City,
+                State = command.CreatePropertyDto.Address.State,
+                ZipCode = command.CreatePropertyDto.Address.ZipCode,
+                Complement = command.CreatePropertyDto.Address.Complement,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };

@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using LiteBus.Commands.Abstractions;
+using LiteBus.Queries.Abstractions;
 using Microsoft.AspNetCore.Mvc;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.Mapping;
 using ProjetoAluguel.Application.Commands.ContractTemplate;
@@ -12,12 +13,12 @@ namespace ProjetoAluguel.Controllers.Controllers
     [Route("api/[controller]")]
     public class ContractTemplateController : BaseController
     {
-        public ContractTemplateController(IMediator mediator) : base(mediator) { }
+        public ContractTemplateController(ICommandMediator commandMediator, IQueryMediator queryMediator) : base(commandMediator, queryMediator) { }
 
         [HttpPost("create-template")]
         public async Task<IActionResult> CreateContractTemplate([FromBody] CreateContractTemplateCommand command)
         {
-            await _mediator.Send(command);
+            await _commandMediator.SendAsync(command);
 
             return Created();
         }
@@ -25,7 +26,7 @@ namespace ProjetoAluguel.Controllers.Controllers
         [HttpPost("create-template-version")]
         public async Task<IActionResult> CreateContractTemplateVersion([FromBody] CreateContractTemplateVersionCommand command)
         {
-            await _mediator.Send(command);
+            await _commandMediator.SendAsync(command);
             return Created();
         }
 
@@ -33,7 +34,7 @@ namespace ProjetoAluguel.Controllers.Controllers
         public async Task<IActionResult> CreateNewTemplateVersion([FromQuery] Guid id, [FromBody] CreateNewContractVersionDto dto)
         {
             var command = new CreateNewContractVersionCommand(id, dto);
-            await _mediator.Send(command);
+            await _commandMediator.SendAsync(command);
             return Ok($"Nova versão do contrato {id} criada com sucesso!");
         }
     }

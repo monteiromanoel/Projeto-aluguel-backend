@@ -15,9 +15,9 @@ namespace ProjetoAluguel.Application.Handlers.Property
             _propertyRepository = propertyRepository;
         }
 
-        public async Task<ResponseGetPropertyDto> Handle(GetPropertyByIdQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseGetPropertyDto> HandleAsync(GetPropertyByIdQuery query, CancellationToken cancellationToken = default)
         {
-            var propertyDb = await _propertyRepository.GetByIdAsync(request.Id);
+            var propertyDb = await _propertyRepository.GetByIdAsync(query.Id);
             var result = MapToResponseDto(propertyDb);
             return result;
         }
